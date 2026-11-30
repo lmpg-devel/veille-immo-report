@@ -81,8 +81,11 @@ function validate() {
     fail(`${args.label}: chute totale anormale refusee`, context);
   }
 
-  if (previousImmoweb >= args.minImmowebWhenPrevious) {
-    const minimumExpected = Math.max(args.minImmowebWhenPrevious, Math.floor(previousImmoweb * (1 - args.maxImmowebDropRatio)));
+  const isTerrain = current.propertyType === "terrain";
+  if (isTerrain || previousImmoweb >= args.minImmowebWhenPrevious) {
+    const minimumExpected = isTerrain
+      ? previousImmoweb - Math.floor(previousImmoweb * args.maxImmowebDropRatio)
+      : Math.max(args.minImmowebWhenPrevious, Math.floor(previousImmoweb * (1 - args.maxImmowebDropRatio)));
     if (currentImmoweb < minimumExpected) {
       fail(`${args.label}: chute Immoweb anormale refusee`, {
         ...context,

@@ -7,6 +7,7 @@
   let dailyRefreshState = "checking";
   let dailyStatusReceivedAt = 0;
   let dailyWork = null;
+  let nextProgressApiRead = 0;
   const progressUnits = new Map([
     ["Immoweb", "communes traitées"], ["Immovlan", "communes traitées"], ["2ememain", "communes traitées"],
     ["Agences", "sites traités"], ["OSM", "répertoire d’agences traité"], ["Zimmo", "source traitée"],
@@ -18,8 +19,13 @@
     if (!Number.isSafeInteger(runId) || runId <= 0) { dailyWork = null; return; }
     if (dailyWork?.runId !== String(runId)) dailyWork = null;
     try {
-      const url = "https://raw.githubusercontent.com/lmpg-devel/veille-immo-report/veille-immo-progress/progress.json";
-      const response = await fetch(url + "?t=" + Math.floor(Date.now() / 15000), {cache:"no-store", signal:AbortSignal.timeout(4500)});
+      const now = Date.now();
+      const direct = now >= nextProgressApiRead;
+      if (direct) nextProgressApiRead = now + 75000;
+      const url = direct
+        ? "https://api.github.com/repos/lmpg-devel/veille-immo-report/contents/progress.json?ref=veille-immo-progress"
+        : "https://raw.githubusercontent.com/lmpg-devel/veille-immo-report/veille-immo-progress/progress.json?t=" + Math.floor(now / 15000);
+      const response = await fetch(url, {cache:"no-store", headers:direct ? {Accept:"application/vnd.github.raw+json"} : {}, signal:AbortSignal.timeout(4500)});
       if (!response.ok) return;
       const sample = await response.json();
       if (sample.runId !== String(runId) || !["maison","terrain"].includes(sample.property)

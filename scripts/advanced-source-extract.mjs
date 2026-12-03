@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fetchSourcePage } from "./fetch-source-page.mjs";
+import { reportProgress } from "./collection-progress.mjs";
 
 const DEFAULT_CONFIG = "config/veille-immo.json";
 const DEFAULT_RESULTS = "publish/veille-immo-report/results.json";
@@ -943,10 +944,13 @@ async function extractAgencyForRow(agency, config, args, dedupe, diagnostics) {
 async function extractAgencySites(config, args, base, diagnostics) {
   const { agencyCsv, rows } = readAgencyRows(args);
   if (!rows.length) {
+    reportProgress(config.propertyType, "Agences", 0, 0);
     diagnostics.push({ source: "Agence locale", location: "CSV agences", status: "Absent", message: agencyCsv ? `Aucune agence exploitable dans ${agencyCsv}` : "CSV agences introuvable", url: "" });
     return [];
   }
   const selected = rows.slice(0, args.agencyMaxSites);
+  let completed = 0;
+  reportProgress(config.propertyType, "Agences", completed, selected.length);
   const dedupe = buildPortalDedupe(base);
   const listings = [];
   let cursor = 0;
@@ -956,6 +960,7 @@ async function extractAgencySites(config, args, base, diagnostics) {
       cursor += 1;
       const agency = selected[index];
       const agencyListings = await extractAgencyForRow(agency, config, args, dedupe, diagnostics);
+      reportProgress(config.propertyType, "Agences", ++completed, selected.length);
       for (const listing of agencyListings) {
         const key = canonicalUrl(listing.url);
         if (key && listings.some((item) => canonicalUrl(item.url) === key)) continue;
@@ -1073,6 +1078,8 @@ async function parseImmovlanDetail(url, location, config) {
 }
 
 async function extractImmovlan(config, locations, diagnostics) {
+  let completed = 0;
+  reportProgress(config.propertyType, "Immovlan", completed, locations.length);
   const listings = [];
   const seen = new Set();
   for (const location of locations) {
@@ -1101,6 +1108,7 @@ async function extractImmovlan(config, locations, diagnostics) {
     } catch (error) {
       diagnostics.push({ source: "Immovlan", location: location.name, status: "Recherche indisponible", message: error.message, url: searchUrl });
     }
+    reportProgress(config.propertyType, "Immovlan", ++completed, locations.length);
   }
   return listings;
 }
@@ -1229,6 +1237,8 @@ async function parseSecondHandDetail(url, location, config) {
 }
 
 async function extractSecondHand(config, locations, diagnostics) {
+  let completed = 0;
+  reportProgress(config.propertyType, "2ememain", completed, locations.length);
   const listings = [];
   const seen = new Set();
   for (const location of locations) {
@@ -1257,6 +1267,7 @@ async function extractSecondHand(config, locations, diagnostics) {
     } catch (error) {
       diagnostics.push({ source: "2ememain", location: location.name, status: "Recherche indisponible", message: error.message, url: searchUrl });
     }
+    reportProgress(config.propertyType, "2ememain", ++completed, locations.length);
   }
   return listings;
 }
@@ -1723,7 +1734,9 @@ async function run() {
     additions.push(...await extractSecondHand(config, config.locations, diagnostics));
   }
   if (sources.some((source) => ["zimmo", "zimmo-apify", "apify-zimmo"].includes(source))) {
+    reportProgress(config.propertyType, "Zimmo", 0, 1);
     additions.push(...await extractZimmoApify(config, args, diagnostics));
+    reportProgress(config.propertyType, "Zimmo", 1, 1);
   }
   if (sources.some((source) => ["agency-sites", "agences", "agence-locale"].includes(source))) {
     additions.push(...await extractAgencySites(config, args, base, diagnostics));

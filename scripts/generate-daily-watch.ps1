@@ -171,6 +171,7 @@ try {
     -MaxPrice 350000 `
     -Sources @("immovlan", "2ememain", "zimmo-apify", "agency-sites") `
     -TempPrefix "veille-immo-house-enriched"
+  if ($env:GITHUB_ACTIONS -eq "true") { & node "$PSScriptRoot/collection-progress.mjs" maison Validation 0 1 }
   Test-ResultsQuality -CurrentPath $currentResults -PreviousPath $PreviousResultsPath -Label "maisons-publie" -MinTotal 25
 
   Invoke-NativeCommand "node" @(
@@ -236,6 +237,7 @@ try {
     -MaxPrice $TerrainMaxPrice `
     -Sources @("immovlan", "2ememain", "zimmo-apify", "agency-sites") `
     -TempPrefix "veille-immo-terrain-enriched"
+  if ($env:GITHUB_ACTIONS -eq "true") { & node "$PSScriptRoot/collection-progress.mjs" terrain Validation 0 1 }
   Test-ResultsQuality -CurrentPath $terrainResults -PreviousPath $terrainPreviousResults -Label "terrains-publie" -MinTotal 1
 
   Invoke-NativeCommand "node" @(
@@ -246,6 +248,7 @@ try {
   )
 
   $payload = Get-Content -LiteralPath $currentResults -Raw | ConvertFrom-Json
+  if ($env:GITHUB_ACTIONS -eq "true") { & node "$PSScriptRoot/collection-progress.mjs" terrain Validation 1 1 }
   $terrainPayload = Get-Content -LiteralPath $terrainResults -Raw | ConvertFrom-Json
   [pscustomobject]@{
     Csv = $csv.FullName

@@ -6,17 +6,19 @@ const {server,baseUrl} = await startServer(JSON.stringify(payload));
 const chrome = await startChrome(baseUrl + '/__blank.html');
 try {
   await chrome.page.send('Page.addScriptToEvaluateOnNewDocument',{source:`
-    window.__collectionState='running';window.__collectionPosts=0;
+    window.__collectionState='pending';window.__collectionPosts=0;
     const realFetch=window.fetch.bind(window),realTimer=window.setTimeout;
     window.setTimeout=(fn,ms,...args)=>realTimer(fn,ms===15000?100:ms,...args);
     window.fetch=async function(url,options){
       if(String(url).includes('veille-immo-actualisation.')){
         if(options.method==='POST')window.__collectionPosts++;
         if(window.__collectionState==='offline')throw new Error('offline fixture');
-        return new Response(JSON.stringify({state:window.__collectionState}),{status:200,headers:{'Content-Type':'application/json'}});
+        return Response.json({state:window.__collectionState,runId:123});
       }
+      if(String(url).includes('/veille-immo-progress/progress.json'))return Response.json({runId:"123",property:"terrain",source:"Immovlan",done:17,total:68,updatedAt:new Date().toISOString()});
       const response=await realFetch(url,options);
       if(/results(?:-terrain)?\\.json/.test(String(url))&&window.__collectionState==='current'){
+        await new Promise(resolve=>realTimer(resolve,500));
         const data=await response.json();data.generatedAt=new Date().toISOString();
         return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});
       }
@@ -24,6 +26,9 @@ try {
     };
   `});
   await chrome.page.send('Page.navigate',{url:baseUrl+'/index.html'});
+  const stage = async (label) => waitFor(chrome.page,`({ok:document.querySelector('.daily-refresh-message')?.innerText.includes(${JSON.stringify(label)})})`);
+  await stage('en attente du démarrage');
+  await chrome.page.evaluate("window.__collectionState='running'");
   await waitFor(chrome.page,"({ok:window.veilleImmoDailyRefreshState==='running' && document.querySelector('.location-chip') && window.veilleImmoRenderedMarkerLayers?.length})",60000);
   const initial=await chrome.page.evaluate(`(()=>{
     const banner=document.querySelector('#dailyRefreshStatus');
@@ -32,10 +37,16 @@ try {
     return {busy:banner.getAttribute('aria-busy'),text:banner.textContent,posts:window.__collectionPosts,communeClickable:before!==chip.getAttribute('aria-pressed'),cards:document.querySelectorAll('.listing-card').length};
   })()`);
   assert.equal(initial.busy,'true');assert.equal(initial.posts,1);assert.ok(initial.communeClickable);assert.ok(initial.cards>0);
+  assert.match(initial.text,/Étape 2 sur 4/);
+  assert.match(initial.text,/Dernier état reçu à/);
+  await waitFor(chrome.page,"({ok:document.querySelector('.daily-refresh-work')?.innerText.includes('Terrains · Immovlan · 17 / 68 communes traitées')})");
+  await chrome.page.evaluate("window.__collectionState='publishing'");
+  await stage('Étape 3 sur 4');
   await chrome.page.evaluate("window.__collectionState='failed'");
   await waitFor(chrome.page,"({ok:window.veilleImmoDailyRefreshState==='failed'})");
   assert.equal(await chrome.page.evaluate("document.querySelector('#dailyRefreshStatus button').hidden"),false);
   await chrome.page.evaluate("window.__collectionState='current';document.querySelector('#dailyRefreshStatus button').click()");
+  await stage('Étape 4 sur 4');
   await waitFor(chrome.page,"({ok:window.veilleImmoDailyRefreshState==='current'})");
   assert.equal(await chrome.page.evaluate('window.__collectionPosts'),2);
   await chrome.page.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
@@ -43,10 +54,11 @@ try {
   await chrome.page.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   const mobile=await chrome.page.evaluate(`(()=>{const b=document.querySelector('#dailyRefreshStatus').getBoundingClientRect();return {width:b.width,left:b.left,right:b.right,viewport:innerWidth};})()`);
   assert.ok(mobile.left>=0&&mobile.right<=mobile.viewport+1);
-  await fs.mkdir(new URL('../outputs/2.1.3/',import.meta.url),{recursive:true});
+  const output = new URL('../outputs/2.1.5/',import.meta.url);
+  await fs.mkdir(output,{recursive:true});
   const shot=await chrome.page.send('Page.captureScreenshot',{format:'png'});
-  await fs.writeFile(new URL('../outputs/2.1.3/daily-refresh-mobile.png',import.meta.url),Buffer.from(shot.data,'base64'));
+  await fs.writeFile(new URL('daily-refresh-mobile.png',output),Buffer.from(shot.data,'base64'));
   const report={ok:true,fixture:true,initial,mobile,checks:['running banner','commune click during refresh','failure retains cards','retry then current date','same-day visibility does not redispatch','mobile layout']};
-  await fs.writeFile(new URL('../outputs/2.1.3/daily-refresh-browser-test.json',import.meta.url),JSON.stringify(report,null,2));
+  await fs.writeFile(new URL('daily-refresh-browser-test.json',output),JSON.stringify(report,null,2));
   console.log(JSON.stringify(report,null,2));
 } finally {await chrome.stop();server.close();}

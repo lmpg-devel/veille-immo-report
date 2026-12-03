@@ -37,6 +37,7 @@ try {
 
   New-Item -ItemType Directory -Path (Join-Path $seed "scripts"), (Join-Path $seed "config"), (Join-Path $seed "reports") | Out-Null
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot "run-daily-watch-ci.ps1") -Destination (Join-Path $seed "scripts/run-daily-watch-ci.ps1")
+  Copy-Item -LiteralPath (Join-Path $PSScriptRoot "protect-publication.mjs") -Destination (Join-Path $seed "scripts/protect-publication.mjs")
 
   @'
 param(
@@ -71,6 +72,16 @@ Set-Content -LiteralPath (Join-Path $reports "veille-immo-test.html") -Value "da
 Set-Content -LiteralPath (Join-Path $reports "agences-locales-test.csv") -Value "name`nAgency"
 Set-Content -LiteralPath (Join-Path $ProjectRoot "results.json") -Value "{`"generatedAt`":`"test-$attempt`",`"listings`":[{`"id`":`"1`"}]}"
 Set-Content -LiteralPath (Join-Path $ProjectRoot "results-terrain.json") -Value "{`"generatedAt`":`"terrain-test-$attempt`",`"listings`":[{`"id`":`"terrain-1`"}]}"
+
+# Unsigned fake token, assembled at runtime so no fixture contains a credential.
+$fakeToken = ("s" + "k") + "." + ("a" * 40) + "." + ("b" * 43)
+Set-Content -LiteralPath (Join-Path $ProjectRoot "results.json") -Value (@{
+  generatedAt = "test-$attempt"
+  listings = @(@{ id = "1"; price = 100000; photoUrl = "https://api.mapbox.com/static?access_token=$fakeToken" })
+  sourceDiagnostics = @(@{ source = "CI fixture"; url = "https://source.example/detail"; message = "Received $fakeToken" })
+} | ConvertTo-Json -Depth 5)
+Add-Content -LiteralPath (Join-Path $ProjectRoot "index.html") -Value "<!-- $fakeToken -->"
+Add-Content -LiteralPath (Join-Path $reports "veille-immo-test.csv") -Value "token,$fakeToken"
 
 if ($attempt -eq 1) {
   $clone = $env:VEILLE_IMMO_TEST_CONCURRENT_CLONE
@@ -130,7 +141,34 @@ if ($attempt -eq 1) {
     throw "Generated output was not rebuilt from the concurrent source update"
   }
 
-  Write-Output "Daily watch CI concurrency test: OK"
+  foreach ($publishedPath in @("results.json", "index.html", "reports/veille-immo-test.csv")) {
+    $published = (& git --git-dir=$remote show "main:$publishedPath") -join "`n"
+    if ($LASTEXITCODE -ne 0 -or $published -notmatch "MAPBOX_SECRET_REMOVED" -or $published -match 'sk\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}') {
+      throw "Published fixture was not protected: $publishedPath"
+    }
+  }
+  $publishedPayload = ((& git --git-dir=$remote show "main:results.json") -join "`n") | ConvertFrom-Json
+  if ($publishedPayload.listings[0].price -ne 100000) { throw "Listing price changed during protection" }
+
+  # A guard error must stop before commit/push, even after successful generation.
+  $beforeFailure = (& git --git-dir=$remote rev-parse main) -join ""
+  @'
+param($ProjectRoot, $ConfigPath, $OutputDir, $PagesPerLocation, $RequestDelayMs, $PreviousResultsPath)
+Remove-Item -LiteralPath (Join-Path $ProjectRoot "mobile-index.html")
+'@ | Set-Content -LiteralPath (Join-Path $testRoot "stub-invalid.ps1") -Encoding UTF8
+  $guardFailed = $false
+  try {
+    & (Join-Path $runner "scripts/run-daily-watch-ci.ps1") -ProjectRoot $runner -Branch "main" -MaxAttempts 1 -GenerationScript (Join-Path $testRoot "stub-invalid.ps1")
+  } catch {
+    $guardFailed = $_.Exception.Message -like "Publication safety check failed*"
+  }
+  if (-not $guardFailed) { throw "Guard failure did not stop the publication" }
+  $afterFailure = (& git --git-dir=$remote rev-parse main) -join ""
+  if ($afterFailure -ne $beforeFailure) { throw "Remote changed despite guard failure" }
+  $runnerAfterFailure = (& git -C $runner rev-parse HEAD) -join ""
+  if ($runnerAfterFailure -ne $beforeFailure) { throw "A commit was created despite guard failure" }
+
+  Write-Output "Daily watch CI concurrency, Mapbox redaction, and fail-closed publication tests: OK"
 } finally {
   $env:GITHUB_ACTIONS = $originalGitHubActions
   $env:RUNNER_TEMP = $originalRunnerTemp

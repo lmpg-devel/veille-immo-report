@@ -5,6 +5,31 @@
   const DAILY_REFRESH_URL = "https://veille-immo-actualisation.lmpg110312.chatgpt.site";
   let dailyRefreshPromise = null;
   let dailyRefreshState = "checking";
+  let dailyStatusReceivedAt = 0;
+  let dailyWork = null;
+  const progressUnits = new Map([
+    ["Immoweb", "communes traitées"], ["Immovlan", "communes traitées"], ["2ememain", "communes traitées"],
+    ["Agences", "sites traités"], ["OSM", "répertoire d’agences traité"], ["Zimmo", "source traitée"],
+    ["Validation", "contrôle terminé"]
+  ]);
+
+  /** Read the latest collector measurement for this run. Preserve its timestamp across network interruptions. */
+  async function readDailyWork(runId) {
+    if (!Number.isSafeInteger(runId) || runId <= 0) { dailyWork = null; return; }
+    if (dailyWork?.runId !== String(runId)) dailyWork = null;
+    try {
+      const url = "https://raw.githubusercontent.com/lmpg-devel/veille-immo-report/veille-immo-progress/progress.json";
+      const response = await fetch(url + "?t=" + Math.floor(Date.now() / 15000), {cache:"no-store", signal:AbortSignal.timeout(4500)});
+      if (!response.ok) return;
+      const sample = await response.json();
+      if (sample.runId !== String(runId) || !["maison","terrain"].includes(sample.property)
+          || !progressUnits.has(sample.source) || !Number.isSafeInteger(sample.done) || !Number.isSafeInteger(sample.total)
+          || sample.total < 0 || sample.done < 0 || sample.done > sample.total || !Number.isFinite(Date.parse(sample.updatedAt))) return;
+      if (!dailyWork || Date.parse(sample.updatedAt) >= Date.parse(dailyWork.updatedAt)) dailyWork = sample;
+    } catch (error) {
+      console.debug("Mesure de collecte indisponible", error.name);
+    }
+  }
   let dailyCheckedDay = "";
   const CONFIG_URL = "config/veille-immo.json";
   const LOCATION_BOUNDARIES_URL = "data/location-boundaries.geojson";
@@ -3966,12 +3991,13 @@
   function renderDailyRefreshStatus() {
     const banner = document.getElementById("dailyRefreshStatus");
     if (!banner) return;
-    const busy = ["checking", "running", "pending", "publishing"].includes(dailyRefreshState);
+    const busy = ["checking", "running", "pending", "publishing", "loading"].includes(dailyRefreshState);
     const messages = {
-      checking: "Vérification des données du jour…",
-      running: "Recherche de nouvelles annonces en cours… L'application reste utilisable.",
-      pending: "Actualisation demandée. La recherche va démarrer…",
-      publishing: "Publication des nouvelles données en cours…",
+      checking: "Étape 1 sur 4 · Vérification du rapport disponible",
+      pending: "Étape 1 sur 4 · Demande reçue, en attente du démarrage",
+      running: "Étape 2 sur 4 · Recherche de nouvelles annonces et mise à jour des annonces connues",
+      publishing: "Étape 3 sur 4 · En attente de la publication du rapport",
+      loading: "Étape 4 sur 4 · Chargement des annonces publiées",
       current: "Données actualisées pour aujourd'hui.",
       failed: "Actualisation impossible — dernières données conservées."
     };
@@ -3979,6 +4005,18 @@
     banner.setAttribute("aria-busy", String(busy));
     banner.querySelector(".daily-refresh-icon").hidden = !busy;
     banner.querySelector(".daily-refresh-message").textContent = messages[dailyRefreshState] || messages.failed;
+    const work = banner.querySelector(".daily-refresh-work");
+    work.hidden = dailyRefreshState !== "running";
+    if (!work.hidden) {
+      work.textContent = dailyWork
+        ? (dailyWork.property === "maison" ? "Maisons" : "Terrains") + " · " + dailyWork.source + " · "
+          + dailyWork.done + " / " + dailyWork.total + " " + progressUnits.get(dailyWork.source)
+          + " · Dernière mesure à " + new Date(dailyWork.updatedAt).toLocaleTimeString("fr-BE")
+        : "En attente de la première mesure du collecteur.";
+    }
+    const contact = banner.querySelector(".daily-refresh-contact");
+    contact.hidden = !dailyStatusReceivedAt || !busy;
+    if (!contact.hidden) contact.textContent = " · Dernier état reçu à " + new Date(dailyStatusReceivedAt).toLocaleTimeString("fr-BE");
     banner.querySelector(".daily-refresh-date").textContent = latestPayload && latestPayload.generatedAt
       ? "Données affichées : " + formatDate(latestPayload.generatedAt) : "Chargement des dernières données disponibles.";
     banner.querySelector("button").hidden = dailyRefreshState !== "failed";
@@ -3995,7 +4033,10 @@
     banner.className = "daily-refresh";
     banner.setAttribute("role", "status");
     banner.setAttribute("aria-live", "polite");
-    banner.innerHTML = '<span class="daily-refresh-icon" aria-hidden="true"></span><div class="daily-refresh-copy"><span class="daily-refresh-message"></span><span class="daily-refresh-date"></span></div><button type="button" hidden>Réessayer</button>';
+    banner.innerHTML = '<span class="daily-refresh-icon" aria-hidden="true"></span><div class="daily-refresh-copy"><span class="daily-refresh-message"></span><div><span class="daily-refresh-date" style="display:inline"></span><span class="daily-refresh-contact" hidden></span></div></div><button type="button" hidden>Réessayer</button>';
+    const work = document.createElement("div");
+    work.className = "daily-refresh-work";
+    banner.querySelector(".daily-refresh-message").after(work);
     const meta = document.querySelector(".meta");
     if (meta) meta.insertAdjacentElement("afterend", banner);
     else (document.querySelector("main") || document.body).prepend(banner);
@@ -4007,6 +4048,8 @@
     if (dailyRefreshPromise) return dailyRefreshPromise;
     dailyRefreshPromise = (async function () {
       dailyRefreshState = "checking";
+      dailyStatusReceivedAt = 0;
+      dailyWork = null;
       renderDailyRefreshStatus();
       const started = Date.now();
       let first = true;
@@ -4018,8 +4061,11 @@
           first = false;
           if (!response.ok) throw new Error("Collection service unavailable");
           const status = await response.json();
+          dailyStatusReceivedAt = Date.now();
           if (status.state === "failed") throw new Error("Collection failed");
           if (status.state === "current") {
+            dailyRefreshState = "loading";
+            renderDailyRefreshStatus();
             const payload = await refreshReportData(false);
             if (brusselsDay(payload.generatedAt) !== brusselsDay(Date.now())) throw new Error("Published data not received");
             dailyCheckedDay = brusselsDay(Date.now());
@@ -4027,8 +4073,15 @@
             renderDailyRefreshStatus();
             return;
           }
-          dailyRefreshState = ["running", "pending", "publishing"].includes(status.state) ? status.state : "running";
+          if (!["running", "pending", "publishing"].includes(status.state)) throw new Error("Unknown collection state");
+          dailyRefreshState = status.state;
           renderDailyRefreshStatus();
+          if (status.state === "running") {
+            await readDailyWork(status.runId);
+            renderDailyRefreshStatus();
+          } else {
+            dailyWork = null;
+          }
           await new Promise(function (resolve) { setTimeout(resolve, 15000); });
         }
         throw new Error("Collection timeout");

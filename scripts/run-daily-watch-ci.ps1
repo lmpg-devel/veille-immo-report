@@ -98,6 +98,13 @@ try {
       continue
     }
 
+    # Scraped fields and diagnostics may contain third-party private tokens.
+    # Guard the complete publication set, including generated HTML and CSV.
+    & node (Join-Path $root "scripts/protect-publication.mjs") --redact --root $root -- @publishPaths
+    if ($LASTEXITCODE -ne 0) {
+      throw "Publication safety check failed; generated files were not committed or pushed"
+    }
+
     Invoke-Git (@("add", "--") + $publishPaths)
     & git diff --cached --quiet
     $diffExitCode = $LASTEXITCODE

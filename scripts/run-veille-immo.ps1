@@ -231,18 +231,6 @@ function Read-ImmowebListing {
 
   try {
     $profile = Get-PropertySearchProfile -Config $config
-    if ($config.strictExactLocation -ne $false) {
-      $locationMatches = if ($profile.IsTerrain) {
-        $Url -match "/a-vendre/[^/]+/$([regex]::Escape([string]$Location.postalCode))/"
-      }
-      else {
-        $expectedPath = "/a-vendre/$($Location.immowebSlug)/"
-        $Url -match [regex]::Escape($expectedPath)
-      }
-      if (-not $locationMatches) {
-        return $null
-      }
-    }
 
     $response = Invoke-Page -Url $Url
     $html = $response.Content
@@ -405,7 +393,13 @@ function Get-ImmowebListings {
   }
 
   $results = New-Object System.Collections.Generic.List[object]
+  $locationPattern = if ($profile.IsTerrain) {
+    "/a-vendre/[^/]+/$([regex]::Escape([string]$Location.postalCode))/"
+  } else {
+    [regex]::Escape("/a-vendre/$($Location.immowebSlug)/")
+  }
   foreach ($url in $urls) {
+    if ($Config.strictExactLocation -ne $false -and $url -notmatch $locationPattern) { continue }
     $listing = Read-ImmowebListing -Url $url -Location $Location -MaxPrice ([int]$Config.maxPrice)
     if ($listing) {
       $results.Add($listing)
@@ -1129,6 +1123,8 @@ New-Item -ItemType Directory -Path $resolvedOutputDir -Force | Out-Null
 
 $runAt = Get-Date
 $dateStamp = $runAt.ToString("yyyy-MM-dd")
+$progressScript = Join-Path $PSScriptRoot 'collection-progress.mjs'
+if ($env:GITHUB_ACTIONS -eq 'true') { & node $progressScript $config.propertyType OSM 0 1 }
 $allListings = New-Object System.Collections.Generic.List[object]
 $portalLinks = New-Object System.Collections.Generic.List[object]
 $agenciesCsvPath = Join-Path $resolvedOutputDir "agences-locales-$dateStamp.csv"
@@ -1153,6 +1149,8 @@ if (@($localAgencies).Count -eq 0 -and $previousAgenciesCsv) {
   $localAgencies = Import-Csv -LiteralPath $previousAgenciesCsv.FullName
 }
 
+$locationsDone = 0
+if ($env:GITHUB_ACTIONS -eq 'true') { & node $progressScript $config.propertyType Immoweb 0 $config.locations.Count }
 foreach ($location in $config.locations) {
   Write-Host "Recherche Immoweb: $($location.name)"
   $portalLinks.Add((Get-PortalLinks -Config $config -Location $location))
@@ -1162,6 +1160,8 @@ foreach ($location in $config.locations) {
       $allListings.Add($listing)
     }
   }
+  $locationsDone++
+  if ($env:GITHUB_ACTIONS -eq 'true') { & node $progressScript $config.propertyType Immoweb $locationsDone $config.locations.Count }
 }
 
 $csvPath = Join-Path $resolvedOutputDir "veille-immo-$dateStamp.csv"

@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { fetchSourcePage } from "./fetch-source-page.mjs";
 import { reportProgress } from "./collection-progress.mjs";
+import { agencyPriority, matchesImmovlanSearch, matchesPostalCode, propertyStatus, zimmoDetails } from "./listing-discovery.mjs";
 
 const DEFAULT_CONFIG = "config/veille-immo.json";
 const DEFAULT_RESULTS = "publish/veille-immo-report/results.json";
@@ -87,6 +89,7 @@ function decodeHtml(value) {
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&euro;/gi, "\u20ac")
     .replace(/&nbsp;/g, " ");
 }
 
@@ -255,7 +258,12 @@ function sourceQualityRejectionReason(source, fields, location, config) {
   if (isRentalText(haystack)) return "location exclue";
   if (hasMonthlySupplementText(haystack)) return "viager/rente/mensualite exclu";
   if (isLandSearch(config)) {
-    if (badBuildingLandText(haystack)) return "terrain non constructible probable";
+    // A proposed construction is not an existing house on the plot.
+    const landText = normalizedWords(haystack).replace(/\bpossibilite de construire (?:une |votre |sa )?(?:maison|villa)\b/g, "");
+    if (/\b(impossible|interdit|pas possible|pas de possibilite|aucune possibilite) de construire\b/.test(normalizedWords(haystack))) {
+      return "construction explicitement exclue";
+    }
+    if (badBuildingLandText(landText)) return "terrain non constructible probable";
     if (!hasBuildingLandSignal(signalText)) return "signal terrain a batir absent";
   } else {
     if (badHouseText(identityText)) return "type non maison probable";
@@ -359,13 +367,20 @@ function parseJsonLdObjects(html) {
   const objects = [];
   const regex = /<script[^>]+type=["']application\/ld(?:\+|&#x2B;)json["'][^>]*>([\s\S]*?)<\/script>/gi;
   for (const match of html.matchAll(regex)) {
-    const raw = decodeHtml(match[1]).trim();
+    const raw = match[1].trim();
     try {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) objects.push(...parsed);
       else objects.push(parsed);
-    } catch {
-      // Ignore malformed analytics/schema blocks.
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      try {
+        const decoded = JSON.parse(decodeHtml(raw));
+        objects.push(...(Array.isArray(decoded) ? decoded : [decoded]));
+      } catch (malformed) {
+        if (!(malformed instanceof SyntaxError)) throw malformed;
+        continue;
+      }
     }
   }
   return objects;
@@ -468,6 +483,7 @@ function hostKey(url) {
 
 function isPortalHost(url) {
   const host = hostKey(url);
+  if (/(^|\.)(immoscoop|immobrabant|realo|biddit|notaire)\.be$/i.test(host)) return true;
   return /(^|\.)immoweb\.be$|(^|\.)immovlan\.be$|(^|\.)vlan\.be$|(^|\.)zimmo\.be$|(^|\.)2ememain\.be$/i.test(host);
 }
 
@@ -518,6 +534,7 @@ function agencyCandidateScore(url) {
   }
   let score = 0;
   if (/\b(a vendre|vente|acheter|te koop|koop|for sale|sale|buy)\b/i.test(descriptor)) score += 1;
+  if (/\b(terrain|terrains|bouwgrond|bouwperceel|bouwterrein|grond|plot)\b/i.test(descriptor)) score += 1;
   if (/\b(maison|maisons|house|houses|huis|woning|woningen|villa|bungalow|bel etage|rijwoning|eengezinswoning|halfopen|habitation|pand|bien|property)\b/i.test(descriptor)) score += 1;
   if (/\b(detail|annonce|property|bien|pand|ref|reference|listing|object)\b/i.test(descriptor)) score += 1;
   if (/(?:^|[-/])\d{5,}(?:[-/]|$)/.test(url) || /[a-z0-9-]{20,}/i.test(descriptor)) score += 1;
@@ -541,13 +558,14 @@ function commonAgencyIndexUrls(baseUrl, configuredPaths) {
   return paths.map((item) => normalizeLinkUrl(item, baseUrl)).filter(Boolean);
 }
 
-function readAgencyRows(args) {
+function readAgencyRows(args, config) {
   const agencyCsv = args.agencyCsv
     ? path.resolve(args.agencyCsv)
     : latestAgencyCsvPath();
-  if (!agencyCsv || !fs.existsSync(agencyCsv)) return { agencyCsv, rows: [] };
+  const csvRows = agencyCsv && fs.existsSync(agencyCsv) ? parseCsvRows(fs.readFileSync(agencyCsv, "utf8")) : [];
+  const direct = Array.isArray(config.directAgencies) ? config.directAgencies : [];
   const seen = new Set();
-  const rows = parseCsvRows(fs.readFileSync(agencyCsv, "utf8"))
+  const rows = [...direct, ...csvRows]
     .map((row) => ({
       name: cleanText(row.Name || row.name),
       address: cleanText(row.Address || row.address),
@@ -712,7 +730,7 @@ function titleTokens(value) {
 }
 
 function buildPortalDedupe(base) {
-  const sourceMatches = (source) => /immoweb|immovlan/i.test(String(source || ""));
+  const sourceMatches = (source) => /immoweb|immovlan|zimmo/i.test(String(source || ""));
   const listings = (base.listings || []).filter((listing) => sourceMatches(listing.source));
   const byLight = new Map();
   const titleByLight = new Map();
@@ -746,7 +764,7 @@ function buildPortalDedupe(base) {
 
 function portalDuplicateReason(listing, dedupe) {
   if (!dedupe) return "";
-  if (isPortalHost(listing.url)) return "lien portail deja couvert";
+  if (listing.source !== "Zimmo" && isPortalHost(listing.url)) return "lien portail deja couvert";
   const canonical = canonicalUrl(listing.url);
   if (canonical && dedupe.urls.has(canonical)) return "url deja presente";
   const address = addressKey(listing);
@@ -788,23 +806,30 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
   const html = page.text;
   const text = textFromHtml(html);
   const objects = parseAllJsonLdObjects(html);
-  const property = findAgencyPropertySchema(objects) || {};
+  const schema = findAgencyPropertySchema(objects) || {};
+  const property = schema.mainEntity?.["@type"] ? { ...schema, ...schema.mainEntity } : schema;
   const title = cleanText(
     extractMetaContent(html, "og:title")
     || getFirstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i)
     || getFirstMatch(html, /<title>([\s\S]*?)<\/title>/i)
   );
   const description = cleanText(extractMetaContent(html, "description") || extractMetaContent(html, "og:description") || firstField(property, ["description"]));
+  if (!isLandSearch(config) && /\b(immeuble (?:a |d )?appartements|appartementsgebouw|apartment building)\b/.test(normalizedWords(title))) {
+    return { listing: null, message: "immeuble a appartements" };
+  }
   const addressValue = property.address || objects.find((item) => jsonLdTypeIncludes(item, ["postaladdress"])) || {};
   const address = addressFromJsonLd(addressValue);
-  const location = detectLocation(config, [title, description, address, url]);
+  const postal = cleanText(property.address?.postalCode);
+  const location = /^\d{4}$/.test(postal)
+    ? config.locations.find(item => matchesPostalCode(item, postal))
+    : detectLocation(config, [title, description, address, url]);
   if (!location) return { listing: null, message: "commune cible absente" };
 
   const jsonLdPrice = priceFromJsonLd(property);
   const titlePrices = priceCandidatesFromText(title);
   const descriptionPrices = priceCandidatesFromText(description);
   const textPrices = priceCandidatesFromText(text);
-  const price = titlePrices[0] || descriptionPrices[0] || jsonLdPrice || textPrices[0] || null;
+  const price = jsonLdPrice || titlePrices[0] || descriptionPrices[0] || textPrices[0] || null;
   const detailSchema = hasDetailSchema(objects);
   if (!detailSchema && textPrices.length > 4) {
     return { listing: null, message: "page de liste probable, plusieurs prix detectes" };
@@ -816,7 +841,7 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
     description,
     category,
     locality: location.name,
-    postalCode: location.postalCode,
+    postalCode: postal || location.postalCode,
     street: address,
     url,
     price
@@ -825,7 +850,6 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
 
   const detailText = [title, description, text].join(" ");
   const bedrooms = numberFromAny(firstField(property, [
-    "numberOfRooms",
     "numberOfBedrooms",
     "bedrooms",
     "accommodationFloorPlan.numberOfBedrooms"
@@ -837,9 +861,9 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
     "area",
     "size"
   ])) || extractSurfaceFromText(detailText);
-  const geo = objects.find((item) => jsonLdTypeIncludes(item, ["geocoordinates"])) || property.geo || {};
+  const geo = property.geo || objects.find((item) => jsonLdTypeIncludes(item, ["geocoordinates"])) || {};
   const images = dedupeImageUrls([
-    property.image,
+    ...collectImageUrls(property.image),
     extractMetaContent(html, "og:image"),
     ...[...html.matchAll(/<img\b[^>]*(?:src|data-src|data-lazy-src)=["']([^"']+)["'][^>]*>/gi)].map((match) => normalizeLinkUrl(match[1], page.finalUrl))
   ]).filter((image) => !/logo|favicon|avatar|placeholder|spinner/i.test(image)).slice(0, 12);
@@ -849,7 +873,9 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
     "dateCreated",
     "uploadDate"
   ]) || extractMetaContent(html, "article:published_time"), "Agence locale JSON-LD/meta");
-  const isUnderOption = isUnderOptionText(detailText);
+  const status = propertyStatus(html, title, description);
+  if (status === "sold") return { listing: null, message: "bien vendu" };
+  const isUnderOption = status === "option" || /\b(sous[ -]+option|onder optie|under option)\b/i.test(text.slice(0, 900));
   const listing = {
     source: "Agence locale (site direct)",
     id: `agency-${shortId(url)}`,
@@ -860,10 +886,10 @@ async function parseAgencyDetail(url, agency, config, dedupe) {
     surfaceM2: surfaceM2 || null,
     locality: location.name,
     requestedLocation: location.name,
-    postalCode: location.postalCode,
+    postalCode: postal || location.postalCode,
     address,
-    latitude: floatFromAny(firstField(geo, ["latitude", "lat"])) || location.latitude || agency.latitude || null,
-    longitude: floatFromAny(firstField(geo, ["longitude", "lon", "lng"])) || location.longitude || agency.longitude || null,
+    latitude: floatFromAny(firstField(geo, ["latitude", "lat"])) || location.latitude || null,
+    longitude: floatFromAny(firstField(geo, ["longitude", "lon", "lng"])) || location.longitude || null,
     geoPrecision: geo?.latitude && geo?.longitude ? "adresse publiee - agence locale" : "centre commune - agence locale",
     agentName: agency.name || "Agence locale",
     agentPhone: agency.phone || "",
@@ -898,9 +924,11 @@ async function extractAgencyForRow(agency, config, args, dedupe, diagnostics) {
       ...homeLinks.filter((url) => agencyCandidateScore(url) === 1),
       ...commonAgencyIndexUrls(baseUrl, args.agencyIndexPaths)
     ].filter((url) => url && isSameAgencyHost(url, baseUrl));
-    const detailCandidates = homeLinks.filter((url) => agencyCandidateScore(url) >= 2);
+    const detailCandidates = [];
+    const area = config.locations.flatMap(item => [item.name, item.postalCode, ...(item.aliases || [])]).map(normalizedWords).filter(Boolean);
+    const priority = url => agencyPriority(urlDescriptor(url), isLandSearch(config), area);
 
-    diagnostics.push({ source: "Agence locale", location: agency.name, status: "Site lu", message: `${homeLinks.length} lien(s) interne(s), ${detailCandidates.length} candidat(s) direct(s)`, url: baseUrl });
+    diagnostics.push({ source: "Agence locale", location: agency.name, status: "Site lu", message: `${homeLinks.length} lien(s) interne(s)`, url: baseUrl });
 
     for (const pageUrl of indexUrls) {
       const pageKey = canonicalUrl(pageUrl);
@@ -910,7 +938,8 @@ async function extractAgencyForRow(agency, config, args, dedupe, diagnostics) {
       try {
         const page = pageUrl === baseUrl ? home : await fetchPage(pageUrl, baseUrl);
         const links = extractLinks(page.text, page.finalUrl || pageUrl)
-          .filter((url) => isSameAgencyHost(url, baseUrl) && agencyCandidateScore(url) >= 2);
+          .filter((url) => isSameAgencyHost(url, baseUrl) && agencyCandidateScore(url) >= 2)
+          .sort((a, b) => priority(b) - priority(a));
         for (const link of links) {
           const key = canonicalUrl(link);
           if (key && !seenDetails.has(key)) {
@@ -942,7 +971,7 @@ async function extractAgencyForRow(agency, config, args, dedupe, diagnostics) {
 }
 
 async function extractAgencySites(config, args, base, diagnostics) {
-  const { agencyCsv, rows } = readAgencyRows(args);
+  const { agencyCsv, rows } = readAgencyRows(args, config);
   if (!rows.length) {
     reportProgress(config.propertyType, "Agences", 0, 0);
     diagnostics.push({ source: "Agence locale", location: "CSV agences", status: "Absent", message: agencyCsv ? `Aucune agence exploitable dans ${agencyCsv}` : "CSV agences introuvable", url: "" });
@@ -969,8 +998,26 @@ async function extractAgencySites(config, args, base, diagnostics) {
     }
   }
   await Promise.all(Array.from({ length: Math.min(args.agencyConcurrency, selected.length) }, () => worker()));
-  diagnostics.push({ source: "Agence locale", location: "Synthese", status: "Essai termine", message: `${listings.length} annonce(s) integree(s) depuis ${selected.length}/${rows.length} site(s) OSM avec dedoublonnage portail`, url: agencyCsv });
-  return listings;
+  const distinct = distinctAgencyListings(listings, diagnostics);
+  diagnostics.push({ source: "Agence locale", location: "Synthese", status: "Essai termine", message: `${distinct.length} annonce(s) integree(s) depuis ${selected.length}/${rows.length} sites directs et OSM avec dedoublonnage portail`, url: "" });
+  return distinct;
+}
+
+// Keep a single language version when the agency, full street address and price match.
+export function distinctAgencyListings(listings, diagnostics) {
+  const seen = new Set();
+  return listings.filter(listing => {
+    const address = addressKey(listing);
+    if (!address || !/\b\d{1,3}[a-z]?\b/i.test(listing.address)) return true;
+    const key = [hostKey(listing.url), address, listing.surfaceM2, listing.bedrooms].join("|");
+    if (!seen.has(key)) {
+      seen.add(key);
+      return true;
+    }
+    diagnostics.push({ source: "Agence locale", location: listing.agentName, status: "Doublon agence",
+      message: "meme agence, adresse, prix, surface et chambres", url: listing.url });
+    return false;
+  });
 }
 
 function immovlanSearchUrl(location, maxPrice, config) {
@@ -994,37 +1041,41 @@ async function getImmovlanPhone(vlanCode, detailUrl) {
   }
 }
 
-async function parseImmovlanDetail(url, location, config) {
-  const html = await fetchText(url);
+async function parseImmovlanDetail(url, location, config, read = fetchText, phoneFor = getImmovlanPhone) {
+  const html = await read(url);
   const text = textFromHtml(html);
-  const objects = parseJsonLdObjects(html);
+  const objects = parseAllJsonLdObjects(html);
   const house = findJsonLd(objects, "House");
   const land = findJsonLd(objects, "Land");
   const realEstateListing = findJsonLd(objects, "RealEstateListing");
-  const property = isLandSearch(config) ? (land || house || {}) : (house || {});
+  const property = realEstateListing?.mainEntity || (isLandSearch(config) ? land : house) || {};
   const sell = findJsonLd(objects, "SellAction");
-  const geo = findJsonLd(objects, "GeoCoordinates");
-  const address = findJsonLd(objects, "PostalAddress") || property?.address || sell?.location || {};
-  const agent = findJsonLd(objects, "RealEstateAgent") || {};
+  const geo = property.geo || findJsonLd(objects, "GeoCoordinates");
+  const address = property.address || findJsonLd(objects, "PostalAddress") || sell?.location || {};
+  const agent = realEstateListing?.offers?.offeredBy || findJsonLd(objects, "RealEstateAgent") || {};
+  if (config.excludeNotarialSales !== false && agent["@type"] === "Notary") return { listing: null, message: "vente notariale exclue" };
   const title = decodeHtml(getFirstMatch(html, /<title>([\s\S]*?)<\/title>/i)).trim();
-  const price = Number(sell?.price || sell?.priceSpecification?.price || getFirstMatch(html, /name="cXenseParse:rbf-immovlan-prix"\s+content="([\d,.]+)/i).replace(",", "."));
+  const price = priceFromJsonLd(realEstateListing) || Number(sell?.price || sell?.priceSpecification?.price || getFirstMatch(html, /name="cXenseParse:rbf-immovlan-prix"\s+content="([\d,.]+)/i).replace(",", "."));
   const surface = Number(
     (isLandSearch(config) ? (property?.floorSize?.value || property?.area?.value) : property?.floorSize?.value)
     || getFirstMatch(text, isLandSearch(config) ? /(?:Surface du terrain|Superficie du terrain|Terrain)\s+(\d{2,6})\s*m/i : /Surface habitable\s+(\d{2,4})m/i)
   );
-  const bedrooms = isLandSearch(config) ? 0 : Number(property?.numberOfRooms || getFirstMatch(text, /(\d+)\s*Chambres?/i));
+  const bedrooms = isLandSearch(config) ? 0 : Number(property.numberOfBedrooms || getFirstMatch(text, /(\d+)\s*Chambres?/i));
   const postalCode = String(address?.postalCode || "");
   const locality = decodeHtml(address?.addressLocality || "");
   const street = decodeHtml(address?.streetAddress || "");
-  const vlanCode = (url.match(/\/([^/]+)$/) || [])[1] || "";
-  const description = `${property?.description || ""} ${sell?.description || ""}`;
-  const isUnderOption = isUnderOptionText([title, description, text].filter(Boolean).join(" "));
+  const vlanCode = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
+  const description = cleanText(realEstateListing?.description || property.description || sell?.description);
+  const status = propertyStatus(html, title, description);
+  if (status === "sold") return { listing: null, message: "bien vendu" };
+  const isUnderOption = status === "option";
+  const landType = property.additionalProperty?.find?.(entry => entry.propertyID === "propertySubType")?.value;
 
-  if (postalCode && String(location.postalCode) !== postalCode) return { listing: null, message: `code postal ${postalCode} hors commune` };
+  if (postalCode && !matchesPostalCode(location, postalCode)) return { listing: null, message: `code postal ${postalCode} hors commune` };
   const rejection = sourceQualityRejectionReason("Immovlan", {
     title,
     description,
-    category: isLandSearch(config) ? "terrain a batir building land bouwgrond" : "maison villa",
+    category: isLandSearch(config) ? (landType === "LandForHousing" ? "terrain a batir" : "terrain") : "maison villa",
     locality,
     postalCode,
     street,
@@ -1035,13 +1086,15 @@ async function parseImmovlanDetail(url, location, config) {
 
   const imageMatches = [...html.matchAll(/data-src=["']([^"']*api-image\.immovlan\.be\/v1\/property\/[^"']+)["']/gi)].map((match) => decodeHtml(match[1]));
   const images = dedupeImageUrls([
-    property?.image,
-    sell?.image,
+    ...collectImageUrls(realEstateListing?.image),
+    ...collectImageUrls(property?.image),
+    ...collectImageUrls(sell?.image),
     getFirstMatch(html, /<meta property="og:image" content="([^"]+)"/i),
     ...imageMatches
   ]).slice(0, 12);
-  const phone = await getImmovlanPhone(vlanCode.toUpperCase(), url);
-  const publication = publicationDateInfo(firstField(realEstateListing || {}, ["datePosted", "datePublished", "dateCreated"]), "Immovlan JSON-LD RealEstateListing.datePosted");
+  const phone = await phoneFor(vlanCode.toUpperCase(), url);
+  const dateField = ["datePosted", "datePublished"].find(field => realEstateListing?.[field]);
+  const publication = publicationDateInfo(dateField && realEstateListing[dateField], "Immovlan JSON-LD RealEstateListing." + dateField);
 
   return {
     listing: {
@@ -1058,7 +1111,7 @@ async function parseImmovlanDetail(url, location, config) {
       address: [street, postalCode, locality].filter(Boolean).join(" "),
       latitude: geo?.latitude || location.latitude || null,
       longitude: geo?.longitude || location.longitude || null,
-      geoPrecision: geo?.latitude && geo?.longitude ? "adresse publiee - Immovlan" : "centre commune - Immovlan",
+      geoPrecision: geo?.latitude && geo?.longitude ? "point publie - Immovlan" : "centre commune - Immovlan",
       agentName: decodeHtml(agent?.name || "Immovlan"),
       agentPhone: phone,
       agentEmail: "",
@@ -1092,7 +1145,7 @@ async function extractImmovlan(config, locations, diagnostics) {
       const links = [...new Map([...html.matchAll(detailPattern)]
         .map((match) => immovlanAbsolute(match[0]))
         .map((url) => [canonicalUrl(url), url])).values()]
-        .filter((url) => !seen.has(canonicalUrl(url)));
+        .filter((url) => matchesImmovlanSearch(url, location) && !seen.has(canonicalUrl(url)));
       diagnostics.push({ source: "Immovlan", location: location.name, status: "Recherche OK", message: `${links.length} URL candidates`, url: searchUrl });
       for (const detailUrl of links.slice(0, config.maxPerLocation || 12)) {
         seen.add(canonicalUrl(detailUrl));
@@ -1611,6 +1664,72 @@ function normalizeZimmoApifyItem(item, config) {
   };
 }
 
+/**
+ * Explicit small trial on public catalogues only. Stop on access restrictions.
+ * @param {object} config Search settings for up to five towns.
+ * @param {object} base Existing results for cross-portal deduplication.
+ * @param {object[]} diagnostics Receives candidate outcomes.
+ * @returns {Promise<object[]>} Eligible offers from the first catalogue page.
+ */
+async function extractZimmoPublic(config, base, diagnostics) {
+  const listings = [];
+  const dedupe = buildPortalDedupe(base);
+  if (config.locations.length > 5) throw new Error("Essai Zimmo limite a cinq communes par configuration");
+  const type = isLandSearch(config) ? "terrain" : "maison";
+  const blocked = html => /captcha|just a moment|un instant|access denied/i.test(getFirstMatch(html, /<title>(.*?)<\/title>/i));
+  for (const location of config.locations) {
+    const search = zimmoSearchUrl(location, config.maxPrice, config);
+    const log = (status, message, url) => diagnostics.push({ source: "Zimmo (public)", location: location.name, status, message, url });
+    try {
+      await sleep(Math.max(config.delayMs, 650));
+      const page = await fetchPage(search);
+      const links = zimmoDetails(extractLinks(page.text, page.finalUrl), location.postalCode, type);
+      if (blocked(page.text)) {
+        log("Extraction bloquee", "Verification navigateur demandee", search);
+        break;
+      }
+      log("Recherche OK", `${links.length} liens directs`, search);
+      for (const url of links.slice(0, Math.min(config.maxPerLocation, 5))) {
+        await sleep(Math.max(config.delayMs, 650));
+        const detail = await fetchPage(url);
+        if (blocked(detail.text)) {
+          log("Extraction bloquee", "Verification navigateur demandee", url);
+          return listings;
+        }
+        const item = parseAllJsonLdObjects(detail.text).find(obj => obj?.offers && obj.address && obj.name);
+        if (!item || String(item.address.postalCode) !== location.postalCode || item.offers.priceCurrency !== "EUR"
+            || canonicalUrl(item.url) !== canonicalUrl(url)) {
+          log("Candidat ignore", "Fiche ou adresse non confirmee", url);
+          continue;
+        }
+        const status = propertyStatus(detail.text, cleanText(item.name), cleanText(item.description));
+        const result = normalizeZimmoApifyItem({
+          url, id: new URL(url).pathname.split("/").pop(), name: item.name, description: item.description,
+          address: item.address, geo: item.geo, numberOfBedrooms: item.numberOfBedrooms,
+          surfaceM2: item.floorSize?.value, image: item.image, price: item.offers.price,
+          status: status === "option" ? "sous option" : "", datePublished: item.datePublished || item.datePosted
+        }, config);
+        const listing = result.listing;
+        const reason = status === "sold" ? "bien vendu" : !listing ? result.message : portalDuplicateReason(listing, dedupe);
+        if (reason) {
+          log("Candidat ignore", reason, url);
+          continue;
+        }
+        listing.geoPrecision = listing.geoPrecision.replace("adresse publiee", "point publie").replace("Zimmo/Apify", "Zimmo");
+        listing.underOption = listing.isUnderOption = status === "option";
+        listing.saleStatus = listing.isUnderOption ? "sous option" : "";
+        listing.publicationDateSource = listing.publicationDate ? "Zimmo JSON-LD" : "";
+        listings.push(listing);
+        log("Fiche exploitable", result.message, url);
+      }
+    } catch (error) {
+      log("Recherche indisponible", error.message, search);
+      if (/HTTP (401|403|429)/.test(error.message)) break;
+    }
+  }
+  return listings;
+}
+
 async function extractZimmoApify(config, args, diagnostics) {
   const actorId = normalizeApifyActorId(args.apifyZimmoActorId || config.apify?.zimmo?.actorId || "");
   const token = args.apifyToken || "";
@@ -1738,8 +1857,11 @@ async function run() {
     additions.push(...await extractZimmoApify(config, args, diagnostics));
     reportProgress(config.propertyType, "Zimmo", 1, 1);
   }
+  if (sources.includes("zimmo-public")) {
+    additions.push(...await extractZimmoPublic(config, mergeResults(base, additions), diagnostics));
+  }
   if (sources.some((source) => ["agency-sites", "agences", "agence-locale"].includes(source))) {
-    additions.push(...await extractAgencySites(config, args, base, diagnostics));
+    additions.push(...await extractAgencySites(config, args, mergeResults(base, additions, sources), diagnostics));
   }
   const merged = mergeResults(base, additions, sources);
   const combinedDiagnostics = [
@@ -1754,7 +1876,7 @@ async function run() {
     merged.sourceAudit = {
       ...(merged.sourceAudit || {}),
       agencesLocales: {
-        status: agencyCount > 0 ? "presente-et-rendue" : "presente-recherche-mais-filtre-ou-bloquee",
+        status: agencyCount > 0 ? "presente-dans-json" : "presente-recherche-mais-filtre-ou-bloquee",
         count: agencyCount
       }
     };
@@ -1775,7 +1897,11 @@ async function run() {
   }, null, 2));
 }
 
-run().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+export { parseImmovlanDetail, buildPortalDedupe, portalDuplicateReason };
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  run().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

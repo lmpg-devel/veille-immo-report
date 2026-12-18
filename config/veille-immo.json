@@ -14,6 +14,10 @@
     }
   },
   "strictExactLocation": true,
+  "directAgencies": [
+    { "name": "Immo Tijl", "website": "https://www.immotijl.be/te-koop" },
+    { "name": "Immo Ferco", "website": "https://immoferco.be/fr/biens/a-vendre" }
+  ],
   "excludeMonthlySupplement": true,
   "excludeNotarialSales": true,
   "includeOpenStreetMapAgencies": true,
@@ -238,7 +242,7 @@
       "postalCode": "1800",
       "immowebSlug": "vilvoorde",
       "zimmoSlug": "vilvoorde",
-      "immovlanSlug": "vilvoorde",
+      "immovlanSlug": "vilvorde",
       "latitude": 50.929,
       "longitude": 4.424,
       "aliases": [
@@ -259,7 +263,7 @@
       "postalCode": "1640",
       "immowebSlug": "sint-genesius-rode",
       "zimmoSlug": "sint-genesius-rode",
-      "immovlanSlug": "sint-genesius-rode",
+      "immovlanSlug": "rhode-saint-genese",
       "latitude": 50.746,
       "longitude": 4.357,
       "aliases": [
@@ -727,7 +731,7 @@
       "postalCode": "2800",
       "immowebSlug": "mechelen",
       "zimmoSlug": "mechelen",
-      "immovlanSlug": "mechelen",
+      "immovlanSlug": "malines",
       "latitude": 51.034767,
       "longitude": 4.459562,
       "aliases": [

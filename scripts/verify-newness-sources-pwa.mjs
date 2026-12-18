@@ -88,7 +88,7 @@ function startServer(overrideResultsJson) {
       }
       if (url.pathname === "/results.json" || url.pathname === "/results-terrain.json") {
         response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-        response.end(overrideResultsJson);
+        response.end(typeof overrideResultsJson === "string" ? overrideResultsJson : overrideResultsJson[url.pathname]);
         return;
       }
       const relative = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
@@ -324,6 +324,12 @@ async function main() {
   const { server, baseUrl } = await startServer(JSON.stringify(testPayload));
   const chrome = await startChrome(`${baseUrl}/__blank.html`);
   try {
+    // The test changes local state only. It must not dispatch a production run.
+    await chrome.page.send("Page.addScriptToEvaluateOnNewDocument", { source: `
+      const network = window.fetch.bind(window);
+      window.fetch = (url, opts) => String(url).includes("veille-immo-actualisation.")
+        ? Promise.resolve(Response.json({state:"current"})) : network(url,opts);
+    ` });
     await waitFor(chrome.page, `(() => ({ ok: location.href.indexOf('http://127.0.0.1:') === 0, href: location.href }))()`, 15000);
     await chrome.page.evaluate(`(() => {
       localStorage.clear();

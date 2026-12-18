@@ -1,12 +1,13 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "pwa-2026-09-08-01";
+  const APP_VERSION = "pwa-2026-12-18-01";
   const DAILY_REFRESH_URL = "https://veille-immo-actualisation.lmpg110312.chatgpt.site";
   let dailyRefreshPromise = null;
   let dailyRefreshState = "checking";
   let dailyStatusReceivedAt = 0;
   let dailyWork = null;
+  let nextProgressApiRead = 0;
   const progressUnits = new Map([
     ["Immoweb", "communes traitées"], ["Immovlan", "communes traitées"], ["2ememain", "communes traitées"],
     ["Agences", "sites traités"], ["OSM", "répertoire d’agences traité"], ["Zimmo", "source traitée"],
@@ -18,8 +19,13 @@
     if (!Number.isSafeInteger(runId) || runId <= 0) { dailyWork = null; return; }
     if (dailyWork?.runId !== String(runId)) dailyWork = null;
     try {
-      const url = "https://raw.githubusercontent.com/lmpg-devel/veille-immo-report/veille-immo-progress/progress.json";
-      const response = await fetch(url + "?t=" + Math.floor(Date.now() / 15000), {cache:"no-store", signal:AbortSignal.timeout(4500)});
+      const now = Date.now();
+      const direct = now >= nextProgressApiRead;
+      if (direct) nextProgressApiRead = now + 75000;
+      const url = direct
+        ? "https://api.github.com/repos/lmpg-devel/veille-immo-report/contents/progress.json?ref=veille-immo-progress"
+        : "https://raw.githubusercontent.com/lmpg-devel/veille-immo-report/veille-immo-progress/progress.json?t=" + Math.floor(now / 15000);
+      const response = await fetch(url, {cache:"no-store", headers:direct ? {Accept:"application/vnd.github.raw+json"} : {}, signal:AbortSignal.timeout(4500)});
       if (!response.ok) return;
       const sample = await response.json();
       if (sample.runId !== String(runId) || !["maison","terrain"].includes(sample.property)
@@ -88,6 +94,8 @@
   let latestLocationBoundaries = null;
   let latestLocationDistances = null;
   let latestTransitRoutes = null;
+  const transitStops = new Map();
+  const nearbyRoutes = new Map();
   let locationBoundaryLayer = null;
   let locationBoundariesByKey = {};
   let routePreviewLayer = null;
@@ -165,7 +173,7 @@
       ".price-filter-inputs button{border:1px solid #c8d1d8;background:#fff;border-radius:6px;padding:8px 7px;font:600 13px Arial,sans-serif;color:#17202a}",
       ".price-filter-inputs button:disabled{opacity:.65;cursor:wait}",
       ".filter-toggle{display:inline-flex;align-items:center;gap:8px;font:600 13px Arial,sans-serif;color:#253540;white-space:nowrap}",
-      ".filter-source-counts{font-size:10px;color:#41515d;white-space:nowrap}",
+      ".filter-source-counts{font-size:10px;color:#41515d;min-width:0;overflow-wrap:anywhere}",
       ".filter-refresh-status{grid-column:1/-1;font-size:13px;color:#0b5c86;font-weight:700;min-height:18px}",
       ".filter-refresh-status:empty{display:none}",
       ".location-filter-panel{background:#fff;border:1px solid #d8dee3;border-radius:7px;margin:0 0 14px;padding:9px 12px}",
@@ -1442,7 +1450,8 @@
     optionToggle.checked = showOptionListings;
 
     function setPrice(value) {
-      currentPriceMax = clampPrice(value, bounds.min, bounds.max);
+      // The handlers survive a change of search mode. Read the updated limits.
+      currentPriceMax = clampPrice(value, Number(range.min), Number(range.max));
       currentPriceConfigMax = configuredPriceMax(latestConfig);
       range.value = String(currentPriceMax);
       input.value = String(currentPriceMax);
@@ -1640,6 +1649,10 @@
   }
 
   function sourceZeroReason(kind) {
+    if (Array.isArray(latestPayload && latestPayload.listings)
+        && latestPayload.listings.some(function (item) { return sourceKind(item.source) === kind; })) {
+      return "0 visible";
+    }
     const diagnostics = Array.isArray(latestPayload && latestPayload.sourceDiagnostics)
       ? latestPayload.sourceDiagnostics
       : [];
@@ -1657,7 +1670,12 @@
     const text = related.map(function (item) {
       return [item.status, item.message].join(" ");
     }).join(" ").toLowerCase();
-    if (/blocage|bloque|un instant|captcha|challenge|apify|token/.test(text)) {
+    if (/apify_token absent/.test(text)) return "inactif";
+    if (related.some(function (item) { return /site lu|recherche ok/i.test(item.status); })
+        && related.some(function (item) { return /bloque|indisponible|illisible|erreur detail/i.test(item.status); })) {
+      return "collecte partielle";
+    }
+    if (/blocage|bloque|un instant|captcha|challenge/.test(text)) {
       return "bloque";
     }
     if (/candidat|filtre|ignore|superieur|prix absent|commune cible/.test(text)) {
@@ -1801,8 +1819,9 @@
   }
 
   function transitRouteUrl(origin, dest) {
-    return "https://www.openstreetmap.org/directions?route="
-      + encodeURIComponent(origin.lat + "," + origin.lon + ";" + dest.lat + "," + dest.lon);
+    return "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="
+      + encodeURIComponent(origin.lat + "," + origin.lon)
+      + "&destination=" + encodeURIComponent(dest.lat + "," + dest.lon);
   }
 
   function transitOperatorKind(tags) {
@@ -1869,21 +1888,60 @@
     return origin && origin.key === "decoster" ? "Travail" : "Bourse";
   }
 
-  function transitRouteForListing(listing, originKey) {
-    const key = listingTransitKey(listing);
-    const routes = latestTransitRoutes && latestTransitRoutes.routes;
-    const byListing = key && routes ? routes[key] : null;
-    const route = byListing && byListing[originKey];
-    return route && route.available && Array.isArray(route.parts) && route.parts.length ? route : null;
+  // Only reuse an existing public transport leg to its actual alighting stop.
+  function indexTransitStops() {
+    transitStops.clear();
+    nearbyRoutes.clear();
+    const entries = Object.values(latestTransitRoutes.routes || {});
+    ROUTE_REFERENCES.forEach(function (origin) {
+      const stops = [];
+      entries.forEach(function (entry) {
+        const route = entry && entry[origin.key];
+        if (!route || !route.available || !Array.isArray(route.connectors)) return;
+        const stop = route.connectors[route.connectors.length - 1];
+        if (!stop || stop.type !== "arrivee" || !Number.isFinite(stop.lat) || !Number.isFinite(stop.lon)) return;
+        const parts = transitDisplayParts(route.parts);
+        while (parts.length && parts[parts.length - 1].kind === "walk") parts.pop();
+        if (!parts.length) return;
+        const last = parts[parts.length - 1].points;
+        const end = last[last.length - 1];
+        if (!(haversineKm(end[0], end[1], stop.lat, stop.lon) <= 0.15)) return;
+        let score = Number(route.stopCount) * 50 + Number(route.transfers) * 250;
+        parts.forEach(function (part) {
+          if (part.kind !== "walk") return;
+          const a = part.points[0];
+          const b = part.points[part.points.length - 1];
+          score += 1000 * haversineKm(a[0], a[1], b[0], b[1]);
+        });
+        if (Number.isFinite(score)) stops.push({ stop, route, parts, score });
+      });
+      transitStops.set(origin.key, stops);
+    });
   }
 
-  function transitRouteForInput(input) {
-    const listingKey = input && input.dataset ? input.dataset.listingKey : "";
-    const originKey = input && input.dataset ? input.dataset.originKey : "";
+  function transitRouteForDestination(listingKey, originKey, dest) {
     const routes = latestTransitRoutes && latestTransitRoutes.routes;
     const byListing = listingKey && routes ? routes[listingKey] : null;
     const route = byListing && byListing[originKey];
-    return route && route.available && Array.isArray(route.parts) && route.parts.length ? route : null;
+    if (route && route.available && Array.isArray(route.parts) && route.parts.length) return route;
+    const key = [originKey, dest.lat, dest.lon].join(":");
+    if (nearbyRoutes.has(key)) return nearbyRoutes.get(key);
+    let best = null;
+    let bestScore = Infinity;
+    (transitStops.get(originKey) || []).forEach(function (candidate) {
+      const stop = candidate.stop;
+      if (Math.abs(dest.lat - stop.lat) > 0.005 || Math.abs(dest.lon - stop.lon) > 0.007) return;
+      const walk = 1000 * haversineKm(stop.lat, stop.lon, dest.lat, dest.lon);
+      if (walk > 450 || candidate.score + walk >= bestScore) return;
+      bestScore = candidate.score + walk;
+      best = Object.assign({}, candidate.route, {
+        nearbyMeters: Math.round(walk),
+        parts: candidate.parts.concat({ kind: "walk", label: "Marche arrivee",
+          points: [[stop.lat, stop.lon], [dest.lat, dest.lon]] })
+      });
+    });
+    nearbyRoutes.set(key, best);
+    return best;
   }
 
   function transitRouteTimeText(route) {
@@ -1907,7 +1965,8 @@
       const directKm = haversineKm(origin.lat, origin.lon, dest.lat, dest.lon);
       const bikeKm = directKm * 1.25;
       const bikeMinutes = (bikeKm / 25) * 60;
-      const transitRoute = transitRouteForListing(listing, origin.key);
+      const transitRoute = transitRouteForDestination(listingKey, origin.key, dest);
+      const precision = /centre|centrum/i.test(listing.geoPrecision || "") ? " (centre de commune)" : "";
       const commonData = " data-origin-lat='" + escapeHtml(origin.lat) + "' data-origin-lon='" + escapeHtml(origin.lon) + "' data-dest-lat='" + escapeHtml(dest.lat) + "' data-dest-lon='" + escapeHtml(dest.lon) + "' data-origin-key='" + escapeHtml(origin.key) + "' data-listing-key='" + escapeHtml(listingKey) + "'";
       const shortLabel = routeOriginShortLabel(origin);
       rows.push(
@@ -1919,12 +1978,14 @@
         + "</label>"
       );
       rows.push(
-        "<label class='route-compact-toggle" + (transitRoute ? "" : " is-disabled") + "' title='TC " + escapeHtml(shortLabel) + (transitRoute ? "" : " non calcule") + "'>"
-        + "<input type='checkbox' class='route-preview-toggle' data-route-mode='transit' data-route-id='transit-" + escapeHtml(origin.key) + "'" + commonData + (transitRoute ? "" : " disabled") + ">"
+        (transitRoute
+          ? "<label class='route-compact-toggle' title='TC " + shortLabel + " indicatif" + precision + "'>"
+            + "<input type='checkbox' class='route-preview-toggle' data-route-mode='transit' data-route-id='transit-" + escapeHtml(origin.key) + "'" + commonData + " data-precision='" + precision + "'>"
+          : "<a class='route-compact-toggle' target='_blank' rel='noopener noreferrer' href='" + escapeHtml(transitRouteUrl(origin, dest)) + "' title='Horaires Google Maps depuis " + shortLabel + precision + "'>")
         + "<span class='route-compact-icon' aria-hidden='true'>&#128646;</span>"
         + "<span class='route-compact-label'>" + escapeHtml(shortLabel) + "</span>"
-        + "<span class='route-compact-time'>" + escapeHtml(transitRoute ? transitRouteTimeText(transitRoute) : "n/d") + "</span>"
-        + "</label>"
+        + "<span class='route-compact-time'>" + (transitRoute ? escapeHtml(transitRouteTimeText(transitRoute)) : "Maps &#8599;") + "</span>"
+        + (transitRoute ? "</label>" : "</a>")
       );
     });
     return [
@@ -2549,13 +2610,17 @@
     }
     const originLabel = routeOriginShortLabel({ key: input && input.dataset ? input.dataset.originKey : "" });
     const operators = transitRouteOperators(route);
+    const planner = transitRouteUrl({ lat: input.dataset.originLat, lon: input.dataset.originLon },
+      { lat: input.dataset.destLat, lon: input.dataset.destLon });
     const stopCount = Number(route.stopCount);
     const transfers = Number(route.transfers);
     element.innerHTML = [
       "<button type='button' class='route-preview-close' aria-label='Masquer le trajet' title='Masquer le trajet'>&times;</button>",
-      "<strong>TC " + escapeHtml(originLabel) + "</strong>",
+      "<strong>TC " + escapeHtml(originLabel) + " indicatif" + escapeHtml(input.dataset.precision || "") + "</strong>",
       "<span>" + (Number.isFinite(stopCount) ? escapeHtml(Math.round(stopCount) + " arrets") : "Trajet calcule") + (Number.isFinite(transfers) ? " · " + escapeHtml(Math.round(transfers) + " chang.") : "") + "</span>",
-      operators.length ? "<span>" + escapeHtml(operators.join(" -> ")) + "</span>" : ""
+      operators.length ? "<span>" + escapeHtml(operators.join(" -> ")) + "</span>" : "",
+      Number.isFinite(route.nearbyMeters) ? "<span>Arrêt à " + route.nearbyMeters + " m à vol d’oiseau</span>" : "",
+      "<a target='_blank' rel='noopener noreferrer' href='" + escapeHtml(planner) + "'>Horaires Google Maps &#8599;</a>"
     ].join("");
     const button = element.querySelector(".route-preview-close");
     if (button) {
@@ -3223,7 +3288,7 @@
       input.checked = false;
       return;
     }
-    const precomputedTransitRoute = mode === "transit" ? transitRouteForInput(input) : null;
+    const precomputedTransitRoute = mode === "transit" ? transitRouteForDestination(input.dataset.listingKey, input.dataset.originKey, dest) : null;
     if (mode === "transit" && !precomputedTransitRoute) {
       input.checked = false;
       window.veilleImmoTransitPreviewState = {
@@ -3306,6 +3371,7 @@
             segments: displayParts.length,
             layerOnly: false,
             source: "gtfs-precomputed",
+            nearbyMeters: route.nearbyMeters,
             stopCount: route.stopCount,
             transfers: route.transfers,
             originStop: route.originStop,
@@ -3682,8 +3748,10 @@
     const zimmoCount = counts.Zimmo || 0;
     const secondHandCount = counts["2ememain"] || 0;
     const zimmoMessage = zimmoCount > 0
-      ? "Import Apify actif: " + zimmoCount + " annonce(s) integree(s)."
-      : "Extraction bloquee: Zimmo protege ses pages par challenge navigateur et l'import Apify exige APIFY_TOKEN cote pipeline.";
+      ? zimmoCount + " annonce(s) intégrée(s)."
+      : sourceZeroReason("zimmo") === "inactif"
+        ? "Import Apify inactif (APIFY_TOKEN absent)."
+        : "Aucune annonce intégrée. État de la collecte : " + (sourceZeroReason("zimmo") || "inconnu") + ".";
     const agencyMessage = localAgencyCount > 0
       ? localAgencyCount + " annonce(s) integree(s) depuis les sites directs."
       : "0 annonce integree depuis sites directs; les agences OpenStreetMap restent disponibles comme contacts/cartographie.";
@@ -3824,6 +3892,7 @@
       } catch (error) {
         latestTransitRoutes = latestTransitRoutes || { schemaVersion: 1, routes: {}, diagnostics: { unavailable: true } };
       }
+      indexTransitStops();
       latestPayload = payload;
       latestConfig = config || latestConfig;
       window.veilleImmoLocationDistances = latestLocationDistances;

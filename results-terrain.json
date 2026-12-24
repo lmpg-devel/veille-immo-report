@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:33:09.676Z",
+  "generatedAt": "2026-12-24T14:43:05.079Z",
   "reportUrl": "https://lmpg-devel.github.io/veille-immo-report/",
   "propertyType": "terrain",
   "maxPrice": 100000,
@@ -2277,23 +2277,44 @@
     {
       "source": "2ememain",
       "location": "Oud-Heverlee",
-      "status": "Recherche indisponible",
-      "message": "HTTP 403",
+      "status": "Recherche OK",
+      "message": "1 URL candidates",
       "url": "https://www.2ememain.be/l/immo/terrains-terrains-a-batir/q/oud-heverlee/?priceTo=100000"
     },
     {
       "source": "2ememain",
+      "location": "Oud-Heverlee",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.2ememain.be/v/immo/terrains-terrains-a-batir/m2334909343-bouwgrond-voor-vrijstaande-woning-in-het-groen-nabij-leuven"
+    },
+    {
+      "source": "2ememain",
       "location": "Herent",
-      "status": "Recherche indisponible",
-      "message": "HTTP 403",
+      "status": "Recherche OK",
+      "message": "1 URL candidates",
       "url": "https://www.2ememain.be/l/immo/terrains-terrains-a-batir/q/herent/?priceTo=100000"
     },
     {
       "source": "2ememain",
+      "location": "Herent",
+      "status": "Candidat ignore",
+      "message": "prix 218000 hors filtre",
+      "url": "https://www.2ememain.be/v/immo/terrains-terrains-a-batir/m2472222809-bouwgrond"
+    },
+    {
+      "source": "2ememain",
       "location": "Denderleeuw",
-      "status": "Recherche indisponible",
-      "message": "HTTP 403",
+      "status": "Recherche OK",
+      "message": "1 URL candidates",
       "url": "https://www.2ememain.be/l/immo/terrains-terrains-a-batir/q/denderleeuw/?priceTo=100000"
+    },
+    {
+      "source": "2ememain",
+      "location": "Denderleeuw",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.2ememain.be/v/immo/terrains-terrains-a-batir/m2331853661-h-o-bouwgrond"
     },
     {
       "source": "Zimmo (Apify)",
@@ -2325,6 +2346,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Immo Ferco",
+      "status": "Candidat ignore",
+      "message": "prix 420000 hors filtre",
+      "url": "https://immoferco.be/fr/bien/7946259-etterbeek-1040"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Tijl",
       "status": "Site lu",
       "message": "76 lien(s) interne(s)",
@@ -2341,22 +2369,8 @@
       "source": "Agence locale",
       "location": "Immo Ferco",
       "status": "Candidat ignore",
-      "message": "prix 420000 hors filtre",
-      "url": "https://immoferco.be/fr/bien/7946259-etterbeek-1040"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Ferco",
-      "status": "Candidat ignore",
       "message": "prix 1690000 hors filtre",
       "url": "https://immoferco.be/fr/bien/7945187-woluwe-saint-pierre-1150"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Tijl",
-      "status": "Candidat ignore",
-      "message": "prix 219000 hors filtre",
-      "url": "https://www.immotijl.be/bouwgrond-te-koop-in-roosdaal/252580"
     },
     {
       "source": "Agence locale",
@@ -2374,17 +2388,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Immo Tijl",
+      "status": "Candidat ignore",
+      "message": "prix 219000 hors filtre",
+      "url": "https://www.immotijl.be/bouwgrond-te-koop-in-roosdaal/252580"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Ferco",
       "status": "Candidat ignore",
       "message": "prix 925000 hors filtre",
       "url": "https://immoferco.be/fr/bien/7906906-woluwe-saint-pierre-1150"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Tijl",
-      "status": "Candidat ignore",
-      "message": "prix 695000 hors filtre",
-      "url": "https://www.immotijl.be/gebouw-te-koop-in-waver/211111"
     },
     {
       "source": "Agence locale",
@@ -2412,7 +2426,7 @@
       "location": "Immo Tijl",
       "status": "Candidat ignore",
       "message": "prix 695000 hors filtre",
-      "url": "https://www.immotijl.be/gebouw-te-koop-in-waver/252606"
+      "url": "https://www.immotijl.be/gebouw-te-koop-in-waver/211111"
     },
     {
       "source": "Agence locale",
@@ -2430,6 +2444,27 @@
     },
     {
       "source": "Agence locale",
+      "location": "Afimo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://afimo.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Tijl",
+      "status": "Candidat ignore",
+      "message": "prix 695000 hors filtre",
+      "url": "https://www.immotijl.be/gebouw-te-koop-in-waver/252606"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Afimo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://afimo.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Tijl",
       "status": "Candidat ignore",
       "message": "prix 319000 hors filtre",
@@ -2440,14 +2475,14 @@
       "location": "Afimo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://afimo.be/a-vendre"
+      "url": "https://afimo.be/fr/acheter"
     },
     {
       "source": "Agence locale",
       "location": "Afimo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://afimo.be/fr/a-vendre"
+      "url": "https://afimo.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2461,27 +2496,6 @@
       "location": "Afimo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://afimo.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Tijl",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.immotijl.be/duplex-te-koop-in-aalst/252577"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Afimo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://afimo.be/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Afimo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
       "url": "https://afimo.be/biens-a-vendre"
     },
     {
@@ -2489,7 +2503,7 @@
       "location": "Immo Tijl",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.immotijl.be/gebouw-te-koop-in-haaltert/252652"
+      "url": "https://www.immotijl.be/appartement-te-koop-in-lebbeke/209252"
     },
     {
       "source": "Agence locale",
@@ -2510,7 +2524,7 @@
       "location": "Immo Tijl",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.immotijl.be/duplex-te-koop-in-nieuwerkerken/252576"
+      "url": "https://www.immotijl.be/appartement-te-koop-in-aalst/350548"
     },
     {
       "source": "Agence locale",
@@ -2518,6 +2532,20 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://afimo.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Tijl",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.immotijl.be/duplex-te-koop-in-aalst/252577"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Afimo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://afimo.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2535,17 +2563,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Afimo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://afimo.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Agence Wellington",
       "status": "Page candidats",
       "message": "2 lien(s) annonce potentiel(s)",
       "url": "https://www.agencewellington.be/fr/page/10009/biens-neufs"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Afimo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://afimo.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2559,7 +2587,7 @@
       "location": "Afimo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://afimo.be/aanbod/te-koop"
+      "url": "https://afimo.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2574,13 +2602,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.agencewellington.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Afimo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://afimo.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2612,6 +2633,20 @@
     },
     {
       "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Site lu",
+      "message": "25 lien(s) interne(s)",
+      "url": "https://agencimmo.be/fr/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://agencimmo.be/fr/"
+    },
+    {
+      "source": "Agence locale",
       "location": "Agence Wellington",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -2634,16 +2669,9 @@
     {
       "source": "Agence locale",
       "location": "Agencimmo",
-      "status": "Site lu",
-      "message": "25 lien(s) interne(s)",
-      "url": "https://agencimmo.be/fr/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://agencimmo.be/fr/"
+      "url": "https://agencimmo.be/fr/biens-a-vendre/"
     },
     {
       "source": "Agence locale",
@@ -2661,6 +2689,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Agence Wellington",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -2669,9 +2704,9 @@
     {
       "source": "Agence locale",
       "location": "Agencimmo",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://agencimmo.be/fr/biens-a-vendre/"
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2685,7 +2720,7 @@
       "location": "Agencimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://agencimmo.be/a-vendre"
+      "url": "https://agencimmo.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -2699,7 +2734,7 @@
       "location": "Agencimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://agencimmo.be/fr/a-vendre"
+      "url": "https://agencimmo.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2707,13 +2742,6 @@
       "status": "Candidat ignore",
       "message": "prix 399000 hors filtre",
       "url": "https://www.agencewellington.be/fr/bien/a-vendre/appartement/1410-waterloo/7111464"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -2725,9 +2753,9 @@
     {
       "source": "Agence locale",
       "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/fr/biens/a-vendre"
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://agencimmo.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2735,6 +2763,13 @@
       "status": "Candidat ignore",
       "message": "commune cible absente",
       "url": "https://www.agencewellington.be/fr/page/10008/espagne-vendre-acheter-louer"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2746,9 +2781,16 @@
     {
       "source": "Agence locale",
       "location": "Agencimmo",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://agencimmo.be/biens-a-vendre"
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2766,17 +2808,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Altro-Vastgoed",
       "status": "Page candidats",
       "message": "2 lien(s) annonce potentiel(s)",
       "url": "https://altro.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2794,17 +2836,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Agencimmo",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://agencimmo.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Altro-Vastgoed",
       "status": "Page candidats",
       "message": "2 lien(s) annonce potentiel(s)",
       "url": "https://altro.be/verkoop-van-een-patrimoniumvennootschap"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/vente"
     },
     {
       "source": "Agence locale",
@@ -2818,7 +2860,7 @@
       "location": "Agencimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://agencimmo.be/te-koop"
+      "url": "https://agencimmo.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2826,34 +2868,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://altro.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Altro-Vastgoed",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://altro.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Agencimmo",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://agencimmo.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -2871,17 +2885,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Arcadia",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.arcadiabelgium.be/a-vendre/"
+      "location": "Altro-Vastgoed",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://altro.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
       "location": "Arcadia",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.arcadiabelgium.be/properties/pour-investissement-rend-5-ou-pour-profession-liberale-residentiel-maison-neuve-4chs-grand-jardin/"
+      "url": "https://www.arcadiabelgium.be/a-vendre/"
     },
     {
       "source": "Agence locale",
@@ -2895,14 +2909,14 @@
       "location": "Arcadia",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.arcadiabelgium.be/properties/agreable-maison-3-fac-quartier-residentiel-parmentier-3chs-garage-jardin-parking/"
+      "url": "https://www.arcadiabelgium.be/properties/pour-investissement-rend-5-ou-pour-profession-liberale-residentiel-maison-neuve-4chs-grand-jardin/"
     },
     {
       "source": "Agence locale",
       "location": "Arcadia",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.arcadiabelgium.be/properties/agreable-et-spacieuse-maison-neuve-4chs-grand-jardin-et-2-terrasses/"
+      "url": "https://www.arcadiabelgium.be/properties/agreable-maison-3-fac-quartier-residentiel-parmentier-3chs-garage-jardin-parking/"
     },
     {
       "source": "Agence locale",
@@ -2916,14 +2930,7 @@
       "location": "Arcadia",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://arcadiabelgium.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Arcadia",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://arcadiabelgium.be/fr/a-vendre"
+      "url": "https://www.arcadiabelgium.be/properties/agreable-et-spacieuse-maison-neuve-4chs-grand-jardin-et-2-terrasses/"
     },
     {
       "source": "Agence locale",
@@ -2935,16 +2942,9 @@
     {
       "source": "Agence locale",
       "location": "Arcadia",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Arcadia",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/fr/biens/a-vendre"
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://arcadiabelgium.be/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2956,16 +2956,16 @@
     {
       "source": "Agence locale",
       "location": "Arcadia",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/biens-a-vendre"
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://arcadiabelgium.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
       "location": "Arcadia",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://arcadiabelgium.be/nos-biens/a-vendre"
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://arcadiabelgium.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -2979,7 +2979,14 @@
       "location": "Arcadia",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/vente"
+      "url": "https://arcadiabelgium.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Arcadia",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://arcadiabelgium.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -2991,9 +2998,37 @@
     {
       "source": "Agence locale",
       "location": "Arcadia",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://arcadiabelgium.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Altro-Vastgoed",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://altro.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Arcadia",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://arcadiabelgium.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Arcadia",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://arcadiabelgium.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Altro-Vastgoed",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://altro.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -3004,24 +3039,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Arcadia",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Arcadia",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://arcadiabelgium.be/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Altro-Vastgoed",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://altro.be/aanbod/te-koop"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://altro.be/zoek-pand"
     },
     {
       "source": "Agence locale",
@@ -3034,14 +3055,21 @@
       "source": "Agence locale",
       "location": "Berth Immobiliën",
       "status": "Page candidats",
-      "message": "5 lien(s) annonce potentiel(s)",
+      "message": "6 lien(s) annonce potentiel(s)",
       "url": "https://www.berth.be/fr/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Arcadia",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://arcadiabelgium.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
       "location": "Berth Immobiliën",
       "status": "Page candidats",
-      "message": "45 lien(s) annonce potentiel(s)",
+      "message": "47 lien(s) annonce potentiel(s)",
       "url": "https://www.berth.be/fr/a-vendre/"
     },
     {
@@ -3060,38 +3088,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Berth Immobiliën",
-      "status": "Candidat ignore",
-      "message": "prix 319000 hors filtre",
-      "url": "https://www.berth.be/fr/l/a-vendre/appartement/1600-sint-pieters-leeuw/lis_ivvpawfx3d9accqmcl6cwrrc/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Berth Immobiliën",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://www.berth.be/fr/l/a-vendre/maison/1650-beersel/lis_wqclqxlmkxpayhid55n2y98o/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Berth Immobiliën",
-      "status": "Candidat ignore",
-      "message": "prix 480000 hors filtre",
-      "url": "https://www.berth.be/fr/l/a-vendre/maison/1650-beersel/lis_rvj7m2cdtzosfen9ul9dbo8n/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Altro-Vastgoed",
+      "location": "Arcadia",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://altro.be/panden/te-koop"
+      "url": "https://arcadiabelgium.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
-      "location": "Altro-Vastgoed",
+      "location": "Berth Immobiliën",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://altro.be/zoek-pand"
+      "url": "https://www.berth.be/fr/l/a-vendre/parking/7090-s-gravenbrakel/lis_pqdisqr0w3s9skriqhj3eaoz/"
     },
     {
       "source": "Agence locale",
@@ -3106,6 +3113,27 @@
       "status": "Site bloque ou illisible",
       "message": "HTTP 404",
       "url": "https://boterbergh-pigeons-gcv.business.site/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Berth Immobiliën",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.berth.be/fr/l/a-vendre/commerce/7090-s-gravenbrakel/lis_j4qy207yvh2xljf9n45vwkju/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Berth Immobiliën",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.berth.be/fr/l/a-vendre/maison/1650-beersel/lis_wqclqxlmkxpayhid55n2y98o/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Berth Immobiliën",
+      "status": "Candidat ignore",
+      "message": "prix 480000 hors filtre",
+      "url": "https://www.berth.be/fr/l/a-vendre/maison/1650-beersel/lis_rvj7m2cdtzosfen9ul9dbo8n/"
     },
     {
       "source": "Agence locale",
@@ -3137,13 +3165,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Berth Immobiliën",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.berth.be/fr/l/a-vendre/terrain-a-batir/1502-lembeek/lis_w63l1v82d177ou2j2wzcfxpy/"
-    },
-    {
-      "source": "Agence locale",
       "location": "CBI Immo",
       "status": "Site lu",
       "message": "427 lien(s) interne(s)",
@@ -3158,6 +3179,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "By The Way",
+      "status": "Page candidats",
+      "message": "10 lien(s) annonce potentiel(s)",
+      "url": "https://bytheway.immo/biens-a-vendre/"
+    },
+    {
+      "source": "Agence locale",
       "location": "CBI Immo",
       "status": "Candidat ignore",
       "message": "commune cible absente",
@@ -3166,9 +3194,9 @@
     {
       "source": "Agence locale",
       "location": "By The Way",
-      "status": "Page candidats",
-      "message": "10 lien(s) annonce potentiel(s)",
-      "url": "https://bytheway.immo/biens-a-vendre/"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://bytheway.immo/bien/7986531-trevires-viager/"
     },
     {
       "source": "Agence locale",
@@ -3181,8 +3209,8 @@
       "source": "Agence locale",
       "location": "By The Way",
       "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7986531-trevires-viager/"
+      "message": "prix 295000 hors filtre",
+      "url": "https://bytheway.immo/bien/7885896-delta-69/"
     },
     {
       "source": "Agence locale",
@@ -3202,15 +3230,15 @@
       "source": "Agence locale",
       "location": "By The Way",
       "status": "Candidat ignore",
-      "message": "prix 295000 hors filtre",
-      "url": "https://bytheway.immo/bien/7885896-delta-69/"
+      "message": "commune cible absente",
+      "url": "https://bytheway.immo/bien/7974079-station-57/"
     },
     {
       "source": "Agence locale",
       "location": "By The Way",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7974079-station-57/"
+      "url": "https://bytheway.immo/bien/7945005-vleurgat-43-b/"
     },
     {
       "source": "Agence locale",
@@ -3224,7 +3252,7 @@
       "location": "By The Way",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7945005-vleurgat-43-b/"
+      "url": "https://bytheway.immo/bien/7982833-hill-view-property/"
     },
     {
       "source": "Agence locale",
@@ -3238,7 +3266,14 @@
       "location": "By The Way",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7982833-hill-view-property/"
+      "url": "https://bytheway.immo/bien/7982812-hill-view-property/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "By The Way",
+      "status": "Candidat ignore",
+      "message": "prix 395000 hors filtre",
+      "url": "https://bytheway.immo/bien/7982202-gazelle-85/"
     },
     {
       "source": "Agence locale",
@@ -3252,14 +3287,7 @@
       "location": "By The Way",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7982812-hill-view-property/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CBI Immo",
-      "status": "Candidat ignore",
-      "message": "prix 210000 hors filtre",
-      "url": "https://www.dewaele.com/nl/te-koop/1800-vilvoorde/appartement/appartement-met-2-slaapkamers-in-vilvoorde-d1800-26085-k-274206"
+      "url": "https://bytheway.immo/bien/7882825-berkendael-84-86/"
     },
     {
       "source": "Agence locale",
@@ -3267,6 +3295,13 @@
       "status": "Site bloque ou illisible",
       "message": "HTTP 429",
       "url": "https://www.cbre.be/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "CBI Immo",
+      "status": "Candidat ignore",
+      "message": "prix 210000 hors filtre",
+      "url": "https://www.dewaele.com/nl/te-koop/1800-vilvoorde/appartement/appartement-met-2-slaapkamers-in-vilvoorde-d1800-26085-k-274206"
     },
     {
       "source": "Agence locale",
@@ -3299,16 +3334,23 @@
     {
       "source": "Agence locale",
       "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "prix 220000 hors filtre",
-      "url": "https://agence-immobiliere.brussels/bien/terrain-avec-permis-a-vendre-c5397dd4/"
+      "status": "Site lu",
+      "message": "61 lien(s) interne(s)",
+      "url": "https://www.century21.be/nl/kantoor/century-21-home-sweet-home/2XiBaHQBHQt8ouNfYYuV"
     },
     {
       "source": "Agence locale",
-      "location": "By The Way",
+      "location": "Century 21",
+      "status": "Page candidats",
+      "message": "4 lien(s) annonce potentiel(s)",
+      "url": "https://www.century21.be/nl/kantoor/century-21-home-sweet-home/2XiBaHQBHQt8ouNfYYuV"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
       "status": "Candidat ignore",
-      "message": "prix 395000 hors filtre",
-      "url": "https://bytheway.immo/bien/7982202-gazelle-85/"
+      "message": "prix 220000 hors filtre",
+      "url": "https://agence-immobiliere.brussels/bien/terrain-avec-permis-a-vendre-c5397dd4/"
     },
     {
       "source": "Agence locale",
@@ -3316,6 +3358,13 @@
       "status": "Candidat ignore",
       "message": "prix 315000 hors filtre",
       "url": "https://agence-immobiliere.brussels/bien/appartement-2-chambres-avec-terrasse-et-vue-imprenable-sur-bruxelles-676501b7/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Page candidats",
+      "message": "35 lien(s) annonce potentiel(s)",
+      "url": "https://www.century21.be/nl/zoeken?agency=2XiBaHQBHQt8ouNfYYuV&related=orPzbpABmytctn7wvuN5"
     },
     {
       "source": "Agence locale",
@@ -3328,8 +3377,29 @@
       "source": "Agence locale",
       "location": "Century 21",
       "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.century21.be/nl/zoeken?agency=2XiBaHQBHQt8ouNfYYuV&listingType=FOR_SALE"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
       "message": "prix 130000 hors filtre",
       "url": "https://agence-immobiliere.brussels/bien/lot-de-5-garages-a-vendre-af2a31b8/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://agence-immobiliere.brussels/bien/parking-a-vendre-67643ab3/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.century21.be/nl/uw-pand-schatten"
     },
     {
       "source": "Agence locale",
@@ -3340,38 +3410,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "By The Way",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://bytheway.immo/bien/7882825-berkendael-84-86/"
-    },
-    {
-      "source": "Agence locale",
       "location": "Century 21",
       "status": "Candidat ignore",
       "message": "commune cible absente",
       "url": "https://agence-immobiliere.brussels/bien/appartement-3-chambres-avec-une-superbe-terrasse-parking-7c8e8eda/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "prix 295000 hors filtre",
-      "url": "https://agence-immobiliere.brussels/bien/appartement-a-vendre-894a4c1e/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Site lu",
-      "message": "61 lien(s) interne(s)",
-      "url": "https://www.century21.be/nl/kantoor/century-21-home-sweet-home/2XiBaHQBHQt8ouNfYYuV"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Page candidats",
-      "message": "4 lien(s) annonce potentiel(s)",
-      "url": "https://www.century21.be/nl/kantoor/century-21-home-sweet-home/2XiBaHQBHQt8ouNfYYuV"
     },
     {
       "source": "Agence locale",
@@ -3396,6 +3438,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.century21.be/nl/te-koop/land/grond"
+    },
+    {
+      "source": "Agence locale",
       "location": "Century 21 Astrid Anderlecht",
       "status": "Candidat ignore",
       "message": "prix 545000 hors filtre",
@@ -3403,31 +3452,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Page candidats",
-      "message": "35 lien(s) annonce potentiel(s)",
-      "url": "https://www.century21.be/nl/zoeken?agency=2XiBaHQBHQt8ouNfYYuV&related=orPzbpABmytctn7wvuN5"
-    },
-    {
-      "source": "Agence locale",
       "location": "Century 21 Astrid Anderlecht",
       "status": "Candidat ignore",
       "message": "prix 149000 hors filtre",
       "url": "https://www.immo-anderlecht.be/biens/appartement-a-vendre-anderlecht-1070-7985906"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/zoeken?agency=2XiBaHQBHQt8ouNfYYuV&listingType=FOR_SALE"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/uw-pand-schatten"
     },
     {
       "source": "Agence locale",
@@ -3445,24 +3473,24 @@
     },
     {
       "source": "Agence locale",
-      "location": "Century 21 Astrid Anderlecht",
-      "status": "Candidat ignore",
-      "message": "terrain non constructible probable",
-      "url": "https://www.immo-anderlecht.be/biens/appartement-a-vendre-bruxelles-1120-7984128"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/te-koop/land/grond"
-    },
-    {
-      "source": "Agence locale",
       "location": "Century 21",
       "status": "Candidat ignore",
       "message": "commune cible absente",
       "url": "https://www.century21.be/nl/te-koop/land/bouwgrond"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.century21.be/nl/te-koop/commercieel-pand/magazijn"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21 Astrid Anderlecht",
+      "status": "Candidat ignore",
+      "message": "terrain non constructible probable",
+      "url": "https://www.immo-anderlecht.be/biens/appartement-a-vendre-bruxelles-1120-7984128"
     },
     {
       "source": "Agence locale",
@@ -3490,7 +3518,7 @@
       "location": "Century 21",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/te-koop/commercieel-pand/magazijn"
+      "url": "https://www.century21.be/nl/te-koop/huis"
     },
     {
       "source": "Agence locale",
@@ -3515,24 +3543,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/te-koop/huis"
-    },
-    {
-      "source": "Agence locale",
       "location": "Claes & Willems",
       "status": "Candidat ignore",
       "message": "prix 530000 hors filtre",
       "url": "https://www.claeswillems.be/pand/karel-nerinckxlaan-170-1500-halle"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Claes & Willems",
-      "status": "Candidat ignore",
-      "message": "prix 358000 hors filtre",
-      "url": "https://www.claeswillems.be/pand/ruime-bel-etagewoning-nabij-centrum-halle"
     },
     {
       "source": "Agence locale",
@@ -3545,8 +3559,22 @@
       "source": "Agence locale",
       "location": "Claes & Willems",
       "status": "Candidat ignore",
+      "message": "prix 358000 hors filtre",
+      "url": "https://www.claeswillems.be/pand/ruime-bel-etagewoning-nabij-centrum-halle"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Claes & Willems",
+      "status": "Candidat ignore",
       "message": "prix 229000 hors filtre",
       "url": "https://www.claeswillems.be/pand/veelzijdig-handelshuis-op-toplocatie-in-het-centrum-van-halle"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Century 21",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.century21.be/nl/te-koop/huis/herenhuis"
     },
     {
       "source": "Agence locale",
@@ -3564,27 +3592,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Century 21",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.century21.be/nl/te-koop/huis/herenhuis"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Claes & Willems",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.claeswillems.be/pand/property-7922197"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Claes & Willems",
-      "status": "Candidat ignore",
-      "message": "prix 390000 hors filtre",
-      "url": "https://www.claeswillems.be/pand/biezeweide-177"
-    },
-    {
-      "source": "Agence locale",
       "location": "CODBEL",
       "status": "Site lu",
       "message": "82 lien(s) interne(s)",
@@ -3596,6 +3603,41 @@
       "status": "Page candidats",
       "message": "3 lien(s) annonce potentiel(s)",
       "url": "https://esset-pm.be/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Claes & Willems",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.claeswillems.be/pand/property-7922197"
+    },
+    {
+      "source": "Agence locale",
+      "location": "CODBEL",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://esset-pm.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Claes & Willems",
+      "status": "Candidat ignore",
+      "message": "prix 390000 hors filtre",
+      "url": "https://www.claeswillems.be/pand/biezeweide-177"
+    },
+    {
+      "source": "Agence locale",
+      "location": "CODBEL",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://esset-pm.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "CODBEL",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://esset-pm.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -3616,34 +3658,6 @@
       "location": "CODBEL",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://esset-pm.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CODBEL",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://esset-pm.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CornerImmo",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/a-vendre/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CODBEL",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://esset-pm.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CODBEL",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
       "url": "https://esset-pm.be/fr/biens/a-vendre"
     },
     {
@@ -3658,7 +3672,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7675314"
+      "url": "https://www.cornerimmo.be/fr/a-vendre/"
     },
     {
       "source": "Agence locale",
@@ -3686,7 +3700,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7566925"
+      "url": "https://www.cornerimmo.be/fr/details/id/7675314"
     },
     {
       "source": "Agence locale",
@@ -3704,17 +3718,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "CornerImmo",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.cornerimmo.be/fr/details/id/7917261"
+    },
+    {
+      "source": "Agence locale",
       "location": "CODBEL",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://esset-pm.be/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "CornerImmo",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7967901"
     },
     {
       "source": "Agence locale",
@@ -3728,7 +3742,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7932023"
+      "url": "https://www.cornerimmo.be/fr/details/id/7967901"
     },
     {
       "source": "Agence locale",
@@ -3742,7 +3756,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7974160"
+      "url": "https://www.cornerimmo.be/fr/details/id/7566925"
     },
     {
       "source": "Agence locale",
@@ -3777,7 +3791,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7917261"
+      "url": "https://www.cornerimmo.be/fr/details/id/7974160"
     },
     {
       "source": "Agence locale",
@@ -3791,7 +3805,7 @@
       "location": "CornerImmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.cornerimmo.be/fr/details/id/7982556"
+      "url": "https://www.cornerimmo.be/fr/details/id/7932023"
     },
     {
       "source": "Agence locale",
@@ -3799,6 +3813,20 @@
       "status": "Candidat ignore",
       "message": "prix 340000 hors filtre",
       "url": "https://www.deimmobiliers.be/detail/vente-appartement-halle/7736010"
+    },
+    {
+      "source": "Agence locale",
+      "location": "CornerImmo",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.cornerimmo.be/fr/details/id/7982556"
+    },
+    {
+      "source": "Agence locale",
+      "location": "De Immobiliers",
+      "status": "Candidat ignore",
+      "message": "prix 495000 hors filtre",
+      "url": "https://www.deimmobiliers.be/detail/vente-appartement-halle/7735433"
     },
     {
       "source": "Agence locale",
@@ -3816,6 +3844,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "De Immobiliers",
+      "status": "Candidat ignore",
+      "message": "prix 245000 hors filtre",
+      "url": "https://www.deimmobiliers.be/detail/vente-appartement-beersel/7735305"
+    },
+    {
+      "source": "Agence locale",
       "location": "CornerImmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -3830,13 +3865,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "De Immobiliers",
-      "status": "Candidat ignore",
-      "message": "prix 495000 hors filtre",
-      "url": "https://www.deimmobiliers.be/detail/vente-appartement-halle/7735433"
-    },
-    {
-      "source": "Agence locale",
       "location": "CornerImmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -3844,17 +3872,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "De Immobiliers",
+      "status": "Candidat ignore",
+      "message": "prix 300000 hors filtre",
+      "url": "https://www.deimmobiliers.be/detail/vente-maison-halle/7736820"
+    },
+    {
+      "source": "Agence locale",
       "location": "CornerImmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.cornerimmo.be/vente"
-    },
-    {
-      "source": "Agence locale",
-      "location": "De Immobiliers",
-      "status": "Candidat ignore",
-      "message": "prix 245000 hors filtre",
-      "url": "https://www.deimmobiliers.be/detail/vente-appartement-beersel/7735305"
     },
     {
       "source": "Agence locale",
@@ -3874,8 +3902,8 @@
       "source": "Agence locale",
       "location": "De Immobiliers",
       "status": "Candidat ignore",
-      "message": "prix 300000 hors filtre",
-      "url": "https://www.deimmobiliers.be/detail/vente-maison-halle/7736820"
+      "message": "prix 340000 hors filtre",
+      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7736010?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
     },
     {
       "source": "Agence locale",
@@ -3890,6 +3918,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.cornerimmo.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "De Immobiliers",
+      "status": "Candidat ignore",
+      "message": "prix 495000 hors filtre",
+      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7735433?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
     },
     {
       "source": "Agence locale",
@@ -3909,8 +3944,8 @@
       "source": "Agence locale",
       "location": "De Immobiliers",
       "status": "Candidat ignore",
-      "message": "prix 340000 hors filtre",
-      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7736010?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
+      "message": "prix 245000 hors filtre",
+      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-beersel/7735305?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
     },
     {
       "source": "Agence locale",
@@ -3918,6 +3953,13 @@
       "status": "Page candidats",
       "message": "14 lien(s) annonce potentiel(s)",
       "url": "https://destryker.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "De Immobiliers",
+      "status": "Candidat ignore",
+      "message": "prix 265000 hors filtre",
+      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7732720?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
     },
     {
       "source": "Agence locale",
@@ -3949,17 +3991,24 @@
     },
     {
       "source": "Agence locale",
-      "location": "De Immobiliers",
-      "status": "Candidat ignore",
-      "message": "prix 495000 hors filtre",
-      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7735433?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
-    },
-    {
-      "source": "Agence locale",
       "location": "Destryker",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://destryker.be/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Dewaele",
+      "status": "Site lu",
+      "message": "1007 lien(s) interne(s)",
+      "url": "https://www.dewaele.com/nl"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Dewaele",
+      "status": "Page candidats",
+      "message": "368 lien(s) annonce potentiel(s)",
+      "url": "https://www.dewaele.com/nl"
     },
     {
       "source": "Agence locale",
@@ -3991,10 +4040,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "De Immobiliers",
+      "location": "Dewaele",
       "status": "Candidat ignore",
-      "message": "prix 245000 hors filtre",
-      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-beersel/7735305?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
+      "message": "commune cible absente",
+      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bouwgrond"
     },
     {
       "source": "Agence locale",
@@ -4012,10 +4061,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "De Immobiliers",
+      "location": "Dewaele",
       "status": "Candidat ignore",
-      "message": "prix 265000 hors filtre",
-      "url": "https://www.deimmobiliers.be/fr/detail/vente-appartement-halle/7732720?countries-excl=ES&dosearch=True&pageindex=1&pagesize=10&searchpage=ForSale&soldperiod=9999&sortdirection=DESC&sortfield=pub_flowstatus&transactiontype=Sale"
+      "message": "commune cible absente",
+      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bouwgrond/exclusief"
     },
     {
       "source": "Agence locale",
@@ -4027,16 +4076,9 @@
     {
       "source": "Agence locale",
       "location": "Dewaele",
-      "status": "Site lu",
-      "message": "1007 lien(s) interne(s)",
-      "url": "https://www.dewaele.com/nl"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Page candidats",
-      "message": "368 lien(s) annonce potentiel(s)",
-      "url": "https://www.dewaele.com/nl"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bedrijfsgrond"
     },
     {
       "source": "Agence locale",
@@ -4047,6 +4089,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Dewaele",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/projectgrond"
+    },
+    {
+      "source": "Agence locale",
       "location": "Destryker",
       "status": "Candidat ignore",
       "message": "prix absent hors filtre",
@@ -4054,24 +4103,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bouwgrond"
-    },
-    {
-      "source": "Agence locale",
       "location": "Destryker",
       "status": "Candidat ignore",
       "message": "prix absent hors filtre",
       "url": "https://destryker.be/nl/aanbod/4502495/huis-optie-koop-in-1650-beersel"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bouwgrond/exclusief"
     },
     {
       "source": "Agence locale",
@@ -4085,7 +4120,7 @@
       "location": "Dewaele",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/bedrijfsgrond"
+      "url": "https://www.dewaele.com/nl/te-koop/2330-merksplas/huis/charmante-chalet-op-eigen-grond-in-verblijfpark-te-merksplas-d2990-26089-272890"
     },
     {
       "source": "Agence locale",
@@ -4113,7 +4148,7 @@
       "location": "Dewaele",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/alle/grond/projectgrond"
+      "url": "https://www.dewaele.com/nl/te-koop/9950-waarschoot/grond/bouwgrond-voor-halfopen-bebouwing-te-koop-in-centrum-van-waarschoot-d9900-26013-243012"
     },
     {
       "source": "Agence locale",
@@ -4124,17 +4159,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Dewaele",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.dewaele.com/nl/te-koop/8840-oostnieuwkerke/huis/uitzonderlijke-landelijke-eigendom-op-10821-m2-grond-d8800-26263-248970"
+    },
+    {
+      "source": "Agence locale",
       "location": "Dexin",
       "status": "Candidat ignore",
       "message": "prix absent hors filtre",
       "url": "https://www.dexin.be/news/154/34/Jette/d,Property_details"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/2330-merksplas/huis/charmante-chalet-op-eigen-grond-in-verblijfpark-te-merksplas-d2990-26089-272890"
     },
     {
       "source": "Agence locale",
@@ -4159,13 +4194,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/9950-waarschoot/grond/bouwgrond-voor-halfopen-bebouwing-te-koop-in-centrum-van-waarschoot-d9900-26013-243012"
-    },
-    {
-      "source": "Agence locale",
       "location": "Dexin",
       "status": "Candidat ignore",
       "message": "commune cible absente",
@@ -4173,24 +4201,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Dexin",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dexin.be/news/168/34/Knokke-Boudewijnlaan/d,Property_details"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Dexin",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dexin.be/news/120/34/Marcels-Building/d,Property_details"
-    },
-    {
-      "source": "Agence locale",
       "location": "Dewaele",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/8840-oostnieuwkerke/huis/uitzonderlijke-landelijke-eigendom-op-10821-m2-grond-d8800-26263-248970"
+      "url": "https://www.dewaele.com/nl/te-koop/alle?filter%5Bstatuses%5D%5B%5D=Te+koop&filter%5Bprice%5D%5Bmin%5D=&filter%5Bprice%5D%5Bmax%5D=&filter%5Bnewly_built%5D=Ja&filter%5Binvestment_property%5D=Ja&filter%5Bbedrooms%5D%5Bmin%5D=&filter%5Bbedrooms%5D%5Bmax%5D=&filter%5Bsurface_built%5D%5Bmin%5D=&filter%5Bsurface_built%5D%5Bmax%5D=&filter%5Bsurface_plot%5D%5Bmin%5D=&filter%5Bsurface_plot%5D%5Bmax%5D=&filter%5Bsurface_livable%5D%5Bmin%5D=&filter%5Bsurface_livable%5D%5Bmax%5D=&filter%5Bsurface_trading%5D%5Bmin%5D=&filter%5Bsurface_trading%5D%5Bmax%5D=&filter%5Bsurface_office%5D%5Bmin%5D=&filter%5Bsurface_office%5D%5Bmax%5D=&filter%5Bsurface_storage%5D%5Bmin%5D=&filter%5Bsurface_storage%5D%5Bmax%5D=&filter%5Bbathrooms%5D%5Bmin%5D=&filter%5Bbathrooms%5D%5Bmax%5D=&filter%5Bparking_spots%5D%5Bmin%5D=&filter%5Bparking_spots%5D%5Bmax%5D=&filter%5Bgarden%5D=&filter%5Bterrace%5D=&filter%5Bground_floor%5D=&filter%5Bfloor%5D%5Bmin%5D=&filter%5Bfloor%5D%5Bmax%5D=&filter%5Bsea_view%5D=&filter%5Bgarage%5D=&filter%5Bswimming_pool%5D=&filter%5Belevator%5D=&filter%5Bbike_storage%5D=&filter%5Bfurnished%5D=&filter%5Bsurface_terrace%5D%5Bmin%5D=&filter%5Bsurface_terrace%5D%5Bmax%5D=&filter%5Bloading_docks%5D%5Bmin%5D=&filter%5Bloading_docks%5D%5Bmax%5D=&filter%5Bfree_height%5D%5Bmin%5D=&filter%5Bfree_height%5D%5Bmax%5D=&filter%5Bkva%5D%5Bmin%5D=&filter%5Bkva%5D%5Bmax%5D=&filter%5Blight_street%5D=&filter%5Brolling_bridge%5D=&filter%5Brented%5D="
     },
     {
       "source": "Agence locale",
@@ -4219,6 +4233,13 @@
       "status": "Page candidats",
       "message": "5 lien(s) annonce potentiel(s)",
       "url": "https://www.engelvoelkers.com/be/fr/propriete/res/vendre/maison/region-wallonne"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Dexin",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.dexin.be/news/168/34/Knokke-Boudewijnlaan/d,Property_details"
     },
     {
       "source": "Agence locale",
@@ -4285,6 +4306,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Dexin",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.dexin.be/news/120/34/Marcels-Building/d,Property_details"
+    },
+    {
+      "source": "Agence locale",
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
@@ -4292,31 +4320,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Dewaele",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.dewaele.com/nl/te-koop/alle?filter%5Bstatuses%5D%5B%5D=Te+koop&filter%5Bprice%5D%5Bmin%5D=&filter%5Bprice%5D%5Bmax%5D=&filter%5Bnewly_built%5D=Ja&filter%5Binvestment_property%5D=Ja&filter%5Bbedrooms%5D%5Bmin%5D=&filter%5Bbedrooms%5D%5Bmax%5D=&filter%5Bsurface_built%5D%5Bmin%5D=&filter%5Bsurface_built%5D%5Bmax%5D=&filter%5Bsurface_plot%5D%5Bmin%5D=&filter%5Bsurface_plot%5D%5Bmax%5D=&filter%5Bsurface_livable%5D%5Bmin%5D=&filter%5Bsurface_livable%5D%5Bmax%5D=&filter%5Bsurface_trading%5D%5Bmin%5D=&filter%5Bsurface_trading%5D%5Bmax%5D=&filter%5Bsurface_office%5D%5Bmin%5D=&filter%5Bsurface_office%5D%5Bmax%5D=&filter%5Bsurface_storage%5D%5Bmin%5D=&filter%5Bsurface_storage%5D%5Bmax%5D=&filter%5Bbathrooms%5D%5Bmin%5D=&filter%5Bbathrooms%5D%5Bmax%5D=&filter%5Bparking_spots%5D%5Bmin%5D=&filter%5Bparking_spots%5D%5Bmax%5D=&filter%5Bgarden%5D=&filter%5Bterrace%5D=&filter%5Bground_floor%5D=&filter%5Bfloor%5D%5Bmin%5D=&filter%5Bfloor%5D%5Bmax%5D=&filter%5Bsea_view%5D=&filter%5Bgarage%5D=&filter%5Bswimming_pool%5D=&filter%5Belevator%5D=&filter%5Bbike_storage%5D=&filter%5Bfurnished%5D=&filter%5Bsurface_terrace%5D%5Bmin%5D=&filter%5Bsurface_terrace%5D%5Bmax%5D=&filter%5Bloading_docks%5D%5Bmin%5D=&filter%5Bloading_docks%5D%5Bmax%5D=&filter%5Bfree_height%5D%5Bmin%5D=&filter%5Bfree_height%5D%5Bmax%5D=&filter%5Bkva%5D%5Bmin%5D=&filter%5Bkva%5D%5Bmax%5D=&filter%5Blight_street%5D=&filter%5Brolling_bridge%5D=&filter%5Brented%5D="
-    },
-    {
-      "source": "Agence locale",
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
       "url": "https://www.engelvoelkers.com/be/fr/louer-votre-bien"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Engel & Völkers",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/be/fr/propriete/res/vendre/maison/region-flamande/anvers/tentoonstellingswijk"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Engel & Völkers",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/pt/en/sell/sell-property"
     },
     {
       "source": "Agence locale",
@@ -4337,13 +4344,20 @@
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/pt/en/resources/guide-to-buying-and-selling-property-in-portugal"
+      "url": "https://www.engelvoelkers.com/be/fr/propriete/res/vendre/maison/region-flamande/anvers/tentoonstellingswijk"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Engel & Völkers",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.engelvoelkers.com/pt/en/sell/sell-property"
     },
     {
       "source": "Agence locale",
       "location": "ERA Innova",
       "status": "Page candidats",
-      "message": "23 lien(s) annonce potentiel(s)",
+      "message": "22 lien(s) annonce potentiel(s)",
       "url": "https://www.era.be/nl/te-koop"
     },
     {
@@ -4351,14 +4365,14 @@
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/faro-district"
+      "url": "https://www.engelvoelkers.com/pt/en/resources/guide-to-buying-and-selling-property-in-portugal"
     },
     {
       "source": "Agence locale",
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/luxury/faro-district"
+      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/faro-district"
     },
     {
       "source": "Agence locale",
@@ -4372,14 +4386,14 @@
       "location": "Engel & Völkers",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/villa/faro-district"
+      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/luxury/faro-district"
     },
     {
       "source": "Agence locale",
-      "location": "Europea",
-      "status": "Site bloque ou illisible",
-      "message": "getaddrinfo ENOTFOUND www.europeaforowners.com",
-      "url": "https://www.europeaforowners.com/"
+      "location": "Engel & Völkers",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.engelvoelkers.com/pt/en/properties/res/sale/house/villa/faro-district"
     },
     {
       "source": "Agence locale",
@@ -4387,6 +4401,13 @@
       "status": "Candidat ignore",
       "message": "prix 235000 hors filtre",
       "url": "https://www.era.be/nl/te-koop/dilbeek/grond/lot-2-bouwgrond-voor-halfopen-bebouwing-516-m2"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Europea",
+      "status": "Site bloque ou illisible",
+      "message": "getaddrinfo ENOTFOUND www.europeaforowners.com",
+      "url": "https://www.europeaforowners.com/"
     },
     {
       "source": "Agence locale",
@@ -4404,6 +4425,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "ERA Innova",
+      "status": "Candidat ignore",
+      "message": "prix 269000 hors filtre",
+      "url": "https://www.era.be/nl/te-koop/halle/huis"
+    },
+    {
+      "source": "Agence locale",
       "location": "Eventimmo",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
@@ -4418,17 +4446,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "ERA Innova",
+      "status": "Candidat ignore",
+      "message": "prix 255000 hors filtre",
+      "url": "https://www.era.be/nl/te-koop/ternat/huis/charmante-energiezuinige-woning-met-tuin-en-staanplaats"
+    },
+    {
+      "source": "Agence locale",
       "location": "Eventimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.eventimmo.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "ERA Innova",
-      "status": "Candidat ignore",
-      "message": "prix 269000 hors filtre",
-      "url": "https://www.era.be/nl/te-koop/halle/huis"
     },
     {
       "source": "Agence locale",
@@ -4446,6 +4474,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "ERA Innova",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.era.be/nl/te-koop/pajottegem/huis/charmante-woning-met-3-slaapkamers-zuidg-tuin-garage"
+    },
+    {
+      "source": "Agence locale",
       "location": "Eventimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -4453,17 +4488,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "ERA Innova",
-      "status": "Candidat ignore",
-      "message": "prix 255000 hors filtre",
-      "url": "https://www.era.be/nl/te-koop/ternat/huis/charmante-energiezuinige-woning-met-tuin-en-staanplaats"
-    },
-    {
-      "source": "Agence locale",
       "location": "Eventimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.eventimmo.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "ERA Innova",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.era.be/nl/te-koop/lievegem/grond/halfopen-bouwgrond-groene-omgeving-lievegem"
     },
     {
       "source": "Agence locale",
@@ -4481,17 +4516,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "ERA Innova",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.era.be/nl/te-koop/pajottegem/huis/charmante-woning-met-3-slaapkamers-zuidg-tuin-garage"
-    },
-    {
-      "source": "Agence locale",
       "location": "Eventimmo",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.eventimmo.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "ERA Innova",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.era.be/nl/te-koop/lievegem/grond/open-bouwgrond-landelijke-omgeving-lievegem"
     },
     {
       "source": "Agence locale",
@@ -4504,22 +4539,8 @@
       "source": "Agence locale",
       "location": "ERA Innova",
       "status": "Candidat ignore",
-      "message": "prix 199000 hors filtre",
-      "url": "https://www.era.be/nl/te-koop/eigenbrakel/grond/prachtige-bouwgrond-van-790-m2-braine-lalleud"
-    },
-    {
-      "source": "Agence locale",
-      "location": "ERA Innova",
-      "status": "Candidat ignore",
-      "message": "prix 199000 hors filtre",
-      "url": "https://www.era.be/nl/te-koop/eigenbrakel/grond/lot-1-prachtige-bouwgrond-van-7956-m2-braine-lalleud"
-    },
-    {
-      "source": "Agence locale",
-      "location": "ERA Innova",
-      "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.era.be/nl/te-koop/lievegem/grond/open-bouwgrond-landelijke-omgeving-lievegem"
+      "url": "https://www.era.be/nl/te-koop/erezee/grond/bouwgrond-van-27-are-te-koop-erezee"
     },
     {
       "source": "Agence locale",
@@ -4541,6 +4562,20 @@
       "status": "Page candidats",
       "message": "20 lien(s) annonce potentiel(s)",
       "url": "https://expertissimmo.eu/fr/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Expertissimmo",
+      "status": "Candidat ignore",
+      "message": "terrain non constructible probable",
+      "url": "https://expertissimmo.eu/fr/nos-biens/a-vendre/7987877/7-woluwe-saint-lambert"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Expertissimmo",
+      "status": "Candidat ignore",
+      "message": "prix 349000 hors filtre",
+      "url": "https://expertissimmo.eu/fr/nos-biens/a-vendre/7973496/2-woluwe-saint-lambert"
     },
     {
       "source": "Agence locale",
@@ -4586,20 +4621,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Expertissimmo",
-      "status": "Candidat ignore",
-      "message": "prix 425000 hors filtre",
-      "url": "https://expertissimmo.eu/fr/nos-biens/a-vendre/7963824/2-woluwe-saint-pierre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Expertissimmo",
-      "status": "Candidat ignore",
-      "message": "prix 155000 hors filtre",
-      "url": "https://expertissimmo.eu/fr/nos-biens/a-vendre/7984326/2-woluwe-saint-lambert"
-    },
-    {
-      "source": "Agence locale",
       "location": "Fastigon",
       "status": "Site lu",
       "message": "0 lien(s) interne(s)",
@@ -4611,13 +4632,6 @@
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://www.fastigon.com/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "evillas",
-      "status": "Site bloque ou illisible",
-      "message": "Timeout 12000ms",
-      "url": "http://www.e-villas.be/"
     },
     {
       "source": "Agence locale",
@@ -4635,6 +4649,34 @@
     },
     {
       "source": "Agence locale",
+      "location": "Fastigon",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.fastigon.com/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "evillas",
+      "status": "Site bloque ou illisible",
+      "message": "Timeout 12000ms",
+      "url": "http://www.e-villas.be/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Fastigon",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.fastigon.com/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Fastigon",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.fastigon.com/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Finotheek",
       "status": "Site lu",
       "message": "99 lien(s) interne(s)",
@@ -4649,45 +4691,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Fastigon",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
       "location": "Finotheek",
       "status": "Page candidats",
       "message": "1 lien(s) annonce potentiel(s)",
       "url": "https://www.immothekerfinotheker.be/nl/woonkredieten/je-eerste-woning-kopen/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Fastigon",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Finotheek",
-      "status": "Page candidats",
-      "message": "1 lien(s) annonce potentiel(s)",
-      "url": "https://www.immothekerfinotheker.be/nl/woonkredieten/een-woning-kopen-op-latere-leeftijd/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Fastigon",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Finotheek",
-      "status": "Page candidats",
-      "message": "1 lien(s) annonce potentiel(s)",
-      "url": "https://www.immothekerfinotheker.be/nl/pensioenspaarbarometer/"
     },
     {
       "source": "Agence locale",
@@ -4701,7 +4708,7 @@
       "location": "Finotheek",
       "status": "Page candidats",
       "message": "1 lien(s) annonce potentiel(s)",
-      "url": "https://www.immothekerfinotheker.be/nl/toegankelijkheidsverklaring/"
+      "url": "https://www.immothekerfinotheker.be/nl/woonkredieten/een-woning-kopen-op-latere-leeftijd/"
     },
     {
       "source": "Agence locale",
@@ -4712,10 +4719,38 @@
     },
     {
       "source": "Agence locale",
+      "location": "Finotheek",
+      "status": "Page candidats",
+      "message": "1 lien(s) annonce potentiel(s)",
+      "url": "https://www.immothekerfinotheker.be/nl/pensioenspaarbarometer/"
+    },
+    {
+      "source": "Agence locale",
       "location": "Fastigon",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://www.fastigon.com/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Finotheek",
+      "status": "Page candidats",
+      "message": "1 lien(s) annonce potentiel(s)",
+      "url": "https://www.immothekerfinotheker.be/nl/toegankelijkheidsverklaring/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Fastigon",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.fastigon.com/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Fastigon",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.fastigon.com/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -4729,7 +4764,7 @@
       "location": "Fastigon",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/nl/te-koop"
+      "url": "https://www.fastigon.com/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -4737,13 +4772,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.immothekerfinotheker.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Fastigon",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -4761,24 +4789,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Fastigon",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.fastigon.com/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Finotheek",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.immothekerfinotheker.be/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Finotheek",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immothekerfinotheker.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4799,7 +4813,21 @@
       "location": "Finotheek",
       "status": "Page ignoree",
       "message": "HTTP 404",
+      "url": "https://www.immothekerfinotheker.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Finotheek",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
       "url": "https://www.immothekerfinotheker.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Foyer Anderlechtois - Anderlechtse Haard",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.foyer-anderlechtois.be/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4827,7 +4855,7 @@
       "location": "Foyer Anderlechtois - Anderlechtse Haard",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/a-vendre"
+      "url": "https://www.foyer-anderlechtois.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4848,7 +4876,14 @@
       "location": "Foyer Anderlechtois - Anderlechtse Haard",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/fr/a-vendre"
+      "url": "https://www.foyer-anderlechtois.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Foyer Anderlechtois - Anderlechtse Haard",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.foyer-anderlechtois.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4873,13 +4908,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Foyer Anderlechtois - Anderlechtse Haard",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
       "location": "Génération Campus",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -4891,6 +4919,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.generation-campus.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Foyer Anderlechtois - Anderlechtse Haard",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.foyer-anderlechtois.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4925,7 +4960,7 @@
       "location": "Foyer Anderlechtois - Anderlechtse Haard",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/fr/biens/a-vendre"
+      "url": "https://www.foyer-anderlechtois.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -4960,7 +4995,7 @@
       "location": "Foyer Anderlechtois - Anderlechtse Haard",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/biens-a-vendre"
+      "url": "https://www.foyer-anderlechtois.be/vente"
     },
     {
       "source": "Agence locale",
@@ -4992,13 +5027,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Foyer Anderlechtois - Anderlechtse Haard",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
       "location": "Growing",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
@@ -5010,6 +5038,13 @@
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://growing.be/fr/estate/details/6513500"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Foyer Anderlechtois - Anderlechtse Haard",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.foyer-anderlechtois.be/te-koop"
     },
     {
       "source": "Agence locale",
@@ -5055,13 +5090,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Foyer Anderlechtois - Anderlechtse Haard",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/vente"
-    },
-    {
-      "source": "Agence locale",
       "location": "Growing",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -5097,6 +5125,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Foyer Anderlechtois - Anderlechtse Haard",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.foyer-anderlechtois.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Home Consult",
       "status": "Site lu",
       "message": "63 lien(s) interne(s)",
@@ -5111,45 +5146,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Foyer Anderlechtois - Anderlechtse Haard",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Home Consult",
       "status": "Page candidats",
       "message": "7 lien(s) annonce potentiel(s)",
       "url": "https://www.home-consult.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Erreur detail",
-      "message": "HTTP 404",
-      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-1930-zaventem"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Foyer Anderlechtois - Anderlechtse Haard",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.foyer-anderlechtois.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Erreur detail",
-      "message": "HTTP 404",
-      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-3080-tervuren"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Erreur detail",
-      "message": "HTTP 404",
-      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-1933-sterrebeek"
     },
     {
       "source": "Agence locale",
@@ -5161,9 +5161,16 @@
     {
       "source": "Agence locale",
       "location": "Home Consult",
-      "status": "Candidat ignore",
-      "message": "prix 319000 hors filtre",
-      "url": "https://www.home-consult.be/fr/appartement-a-vendre-a-brussel/7931988"
+      "status": "Erreur detail",
+      "message": "HTTP 404",
+      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-1930-zaventem"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Erreur detail",
+      "message": "HTTP 404",
+      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-3080-tervuren"
     },
     {
       "source": "Agence locale",
@@ -5171,13 +5178,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.foyer-anderlechtois.be/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Candidat ignore",
-      "message": "prix 475000 hors filtre",
-      "url": "https://www.home-consult.be/fr/maison-a-vendre-a-zaventem-nossegem/7985144"
     },
     {
       "source": "Agence locale",
@@ -5195,6 +5195,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Erreur detail",
+      "message": "HTTP 404",
+      "url": "https://www.home-consult.be/fr/a-vendre/maisons/a-1933-sterrebeek"
+    },
+    {
+      "source": "Agence locale",
       "location": "Home Horizon",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -5206,13 +5213,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.homehorizon.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Candidat ignore",
-      "message": "prix 635000 hors filtre",
-      "url": "https://www.home-consult.be/fr/maison-a-vendre-a-zaventem/7897986"
     },
     {
       "source": "Agence locale",
@@ -5230,17 +5230,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Candidat ignore",
+      "message": "prix 319000 hors filtre",
+      "url": "https://www.home-consult.be/fr/appartement-a-vendre-a-brussel/7931988"
+    },
+    {
+      "source": "Agence locale",
       "location": "Home Horizon",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.homehorizon.be/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Candidat ignore",
-      "message": "prix 875000 hors filtre",
-      "url": "https://www.home-consult.be/fr/villa-a-vendre-a-wezembeek-oppem/7961074"
     },
     {
       "source": "Agence locale",
@@ -5258,17 +5258,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Candidat ignore",
+      "message": "prix 475000 hors filtre",
+      "url": "https://www.home-consult.be/fr/maison-a-vendre-a-zaventem-nossegem/7985144"
+    },
+    {
+      "source": "Agence locale",
       "location": "Home Horizon",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.homehorizon.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Home Consult",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://www.home-consult.be/fr/villa-a-vendre-a-wezembeek-oppem/7968190"
     },
     {
       "source": "Agence locale",
@@ -5286,10 +5286,24 @@
     },
     {
       "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Candidat ignore",
+      "message": "prix 635000 hors filtre",
+      "url": "https://www.home-consult.be/fr/maison-a-vendre-a-zaventem/7897986"
+    },
+    {
+      "source": "Agence locale",
       "location": "Home Horizon",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.homehorizon.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Candidat ignore",
+      "message": "prix 875000 hors filtre",
+      "url": "https://www.home-consult.be/fr/villa-a-vendre-a-wezembeek-oppem/7961074"
     },
     {
       "source": "Agence locale",
@@ -5304,6 +5318,27 @@
       "status": "Page candidats",
       "message": "9 lien(s) annonce potentiel(s)",
       "url": "http://ifac.be/nl/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Home Consult",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.home-consult.be/fr/villa-a-vendre-a-wezembeek-oppem/7968190"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Ifac Service",
+      "status": "Candidat ignore",
+      "message": "page de liste probable, plusieurs prix detectes",
+      "url": "http://ifac.be/nl/te-koop/detail/12936/te-koop-grond-prachtig-en-ruim-perceel-bouwgrond-van-12a24ca"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Ifac Service",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "http://ifac.be/nl/te-koop/detail/12905/te-koop-grond-bouwgrond-van-6a16-voor-halfopen-bebouwing"
     },
     {
       "source": "Agence locale",
@@ -5330,8 +5365,8 @@
       "source": "Agence locale",
       "location": "Ifac Service",
       "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "http://ifac.be/nl/te-koop/detail/12905/te-koop-grond-bouwgrond-van-6a16-voor-halfopen-bebouwing"
+      "message": "prix 930000 hors filtre",
+      "url": "http://ifac.be/nl/te-koop/detail/12846/te-koop-grond-lichtrijke-villa-en-ideaal-gelegen-bouwgrond"
     },
     {
       "source": "Agence locale",
@@ -5342,17 +5377,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Ifac Service",
-      "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "http://ifac.be/nl/te-koop/detail/12936/te-koop-grond-prachtig-en-ruim-perceel-bouwgrond-van-12a24ca"
-    },
-    {
-      "source": "Agence locale",
       "location": "Immo CD",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://immocd.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Ifac Service",
+      "status": "Candidat ignore",
+      "message": "prix 695000 hors filtre",
+      "url": "http://ifac.be/nl/te-koop/detail/12957/te-koop-opbrengsteigendom-opbrengsteigendom-met-3-appartementen"
     },
     {
       "source": "Agence locale",
@@ -5363,17 +5398,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Ifac Service",
-      "status": "Candidat ignore",
-      "message": "prix 930000 hors filtre",
-      "url": "http://ifac.be/nl/te-koop/detail/12846/te-koop-grond-lichtrijke-villa-en-ideaal-gelegen-bouwgrond"
-    },
-    {
-      "source": "Agence locale",
       "location": "Immo CD",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://immocd.be/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Ifac Service",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "http://ifac.be/nl/te-koop/detail/12823/te-koop-appartement-lichtrijk-appartement-met-2-slaapkamers-en-terras-in-deurne"
     },
     {
       "source": "Agence locale",
@@ -5393,8 +5428,8 @@
       "source": "Agence locale",
       "location": "Ifac Service",
       "status": "Candidat ignore",
-      "message": "prix 695000 hors filtre",
-      "url": "http://ifac.be/nl/te-koop/detail/12957/te-koop-opbrengsteigendom-opbrengsteigendom-met-3-appartementen"
+      "message": "commune cible absente",
+      "url": "http://ifac.be/nl/te-koop/detail/12956/te-koop-appartement-studio-e-op-de-3e-verdieping"
     },
     {
       "source": "Agence locale",
@@ -5422,7 +5457,7 @@
       "location": "Ifac Service",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "http://ifac.be/nl/te-koop/detail/12823/te-koop-appartement-lichtrijk-appartement-met-2-slaapkamers-en-terras-in-deurne"
+      "url": "http://ifac.be/nl/te-koop/detail/12072/te-koop-garage-parking-ondergrondse-staanplaats-te-edegem"
     },
     {
       "source": "Agence locale",
@@ -5436,7 +5471,7 @@
       "location": "Ifac Service",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "http://ifac.be/nl/te-koop/detail/12956/te-koop-appartement-studio-e-op-de-3e-verdieping"
+      "url": "http://ifac.be/nl/te-koop/detail/12383/te-koop-garage-parking-ondergrondse-autostaanplaatsen-in-het-centrum-van-antwerpen"
     },
     {
       "source": "Agence locale",
@@ -5461,66 +5496,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Ifac Service",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "http://ifac.be/nl/te-koop/detail/12072/te-koop-garage-parking-ondergrondse-staanplaats-te-edegem"
-    },
-    {
-      "source": "Agence locale",
       "location": "Immo Fm",
       "status": "Page candidats",
       "message": "1 lien(s) annonce potentiel(s)",
       "url": "https://www.immofm.eu/fr/page/10003/notre-equipe"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Ifac Service",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "http://ifac.be/nl/te-koop/detail/12383/te-koop-garage-parking-ondergrondse-autostaanplaatsen-in-het-centrum-van-antwerpen"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Fm",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immofm.eu/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -5541,7 +5520,63 @@
       "location": "Immo Fm",
       "status": "Page ignoree",
       "message": "HTTP 404",
+      "url": "https://www.immofm.eu/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immofm.eu/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immofm.eu/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immofm.eu/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo I.D.",
+      "status": "Page candidats",
+      "message": "150 lien(s) annonce potentiel(s)",
+      "url": "https://immoid.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immofm.eu/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immofm.eu/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Fm",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
       "url": "https://www.immofm.eu/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo I.D.",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immoid.be/nl/te-koop/detail/1712556/unieke-open-bebouwing-op-toplocatie"
     },
     {
       "source": "Agence locale",
@@ -5566,6 +5601,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Immo I.D.",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://immoid.be/nl/te-koop/detail/1712757/opbrengsteigendom-met-handel-unieke-triplex-aan-de-dijle"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Fm",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -5574,9 +5616,9 @@
     {
       "source": "Agence locale",
       "location": "Immo I.D.",
-      "status": "Page candidats",
-      "message": "152 lien(s) annonce potentiel(s)",
-      "url": "https://immoid.be/nl/te-koop"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immoid.be/nl/te-koop/detail/1712413/instapklaar-duplex-app-met-2-slpks-en-terras"
     },
     {
       "source": "Agence locale",
@@ -5589,8 +5631,8 @@
       "source": "Agence locale",
       "location": "Immo I.D.",
       "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://immoid.be/nl/te-koop/detail/1712757/opbrengsteigendom-met-handel-unieke-triplex-aan-de-dijle"
+      "message": "commune cible absente",
+      "url": "https://immoid.be/nl/te-koop/detail/1712651/lot-1-bouwgrond-van-10-are-voor-halfopen-bebouwing"
     },
     {
       "source": "Agence locale",
@@ -5604,7 +5646,7 @@
       "location": "Immo I.D.",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1712413/instapklaar-duplex-app-met-2-slpks-en-terras"
+      "url": "https://immoid.be/nl/te-koop/detail/1710599/lot-2-bouwgrond-van-10a35-voor-halfopen-bebouwing"
     },
     {
       "source": "Agence locale",
@@ -5618,7 +5660,7 @@
       "location": "Immo I.D.",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1712556/unieke-open-bebouwing-op-toplocatie"
+      "url": "https://immoid.be/nl/te-koop/detail/1712141/bouwgrond-op-strategische-locatie"
     },
     {
       "source": "Agence locale",
@@ -5626,6 +5668,13 @@
       "status": "Candidat ignore",
       "message": "prix 150000 hors filtre",
       "url": "https://www.immofm.eu/fr/bien/a-vendre/appartement/1080-molenbeek-saint-jean/7972942"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo I.D.",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immoid.be/nl/te-koop/detail/1712137/hob-bouwgrond-op-strategische-locatie"
     },
     {
       "source": "Agence locale",
@@ -5638,8 +5687,8 @@
       "source": "Agence locale",
       "location": "Immo I.D.",
       "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1712651/lot-1-bouwgrond-van-10-are-voor-halfopen-bebouwing"
+      "message": "prix 865000 hors filtre",
+      "url": "https://immoid.be/nl/te-koop/detail/1712835/opbrengsteigendom-in-hartje-mechelen"
     },
     {
       "source": "Agence locale",
@@ -5647,13 +5696,6 @@
       "status": "Candidat ignore",
       "message": "prix 890000 hors filtre",
       "url": "https://www.immofm.eu/fr/bien/a-vendre/maison/1082-berchem-sainte-agathe/7978261"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo I.D.",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1710599/lot-2-bouwgrond-van-10a35-voor-halfopen-bebouwing"
     },
     {
       "source": "Agence locale",
@@ -5678,76 +5720,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Immo I.D.",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1712141/bouwgrond-op-strategische-locatie"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.immoquartier.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo I.D.",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immoid.be/nl/te-koop/detail/1712137/hob-bouwgrond-op-strategische-locatie"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/vente"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo I.D.",
-      "status": "Candidat ignore",
-      "message": "prix 865000 hors filtre",
-      "url": "https://immoid.be/nl/te-koop/detail/1712835/opbrengsteigendom-in-hartje-mechelen"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Quartier",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoquartier.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Immo Roelands",
       "status": "Site lu",
       "message": "37 lien(s) interne(s)",
@@ -5769,6 +5741,97 @@
     },
     {
       "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.immoroelands.be/fr/a-vendre/ruisbroek/garageparking/garage/891/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page candidats",
+      "message": "2 lien(s) annonce potentiel(s)",
+      "url": "https://www.immoroelands.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.immoquartier.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoroelands.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoroelands.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoroelands.be/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Quartier",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoquartier.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Roelands",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoroelands.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Quartier",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
@@ -5777,9 +5840,9 @@
     {
       "source": "Agence locale",
       "location": "Immo Roelands",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.immoroelands.be/fr/a-vendre/ruisbroek/garageparking/garage/891/"
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.immoroelands.be/vente"
     },
     {
       "source": "Agence locale",
@@ -5787,13 +5850,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.immoquartier.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page candidats",
-      "message": "2 lien(s) annonce potentiel(s)",
-      "url": "https://www.immoroelands.be/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -5807,14 +5863,14 @@
       "location": "Immo Roelands",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/fr/acheter"
+      "url": "https://www.immoroelands.be/te-koop"
     },
     {
       "source": "Agence locale",
       "location": "Immo Roelands",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/fr/biens/a-vendre"
+      "status": "Page candidats",
+      "message": "2 lien(s) annonce potentiel(s)",
+      "url": "https://www.immoroelands.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -5835,7 +5891,7 @@
       "location": "Immo Roelands",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/biens-a-vendre"
+      "url": "https://www.immoroelands.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -5843,55 +5899,6 @@
       "status": "Page ignoree",
       "message": "HTTP 410",
       "url": "https://immovermast.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/vente"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Vermast",
-      "status": "Page candidats",
-      "message": "7 lien(s) annonce potentiel(s)",
-      "url": "https://immovermast.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page candidats",
-      "message": "2 lien(s) annonce potentiel(s)",
-      "url": "https://www.immoroelands.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Roelands",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.immoroelands.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Vermast",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immovermast.be/kopen/2249/te-koop-villa-woning-hoeve-uitzonderlijk-domein-van-maar-liefst-35-are"
     },
     {
       "source": "Agence locale",
@@ -5909,6 +5916,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Immo Vermast",
+      "status": "Page candidats",
+      "message": "7 lien(s) annonce potentiel(s)",
+      "url": "https://immovermast.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Immo Roelands",
       "status": "Candidat ignore",
       "message": "prix 239000 hors filtre",
@@ -5916,17 +5930,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Immo Vermast",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immovermast.be/kopen/3953/te-koop-villa-woning-hoeve-prachtige-karaktervolle-woning-in-hoogvorst"
-    },
-    {
-      "source": "Agence locale",
       "location": "Immo Roelands",
       "status": "Candidat ignore",
       "message": "prix 285000 hors filtre",
       "url": "https://www.immoroelands.be/nl/te-koop/halle/villawoninghoeve/eengezinswoning/875/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Vermast",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immovermast.be/kopen/2249/te-koop-villa-woning-hoeve-uitzonderlijk-domein-van-maar-liefst-35-are"
     },
     {
       "source": "Agence locale",
@@ -5940,14 +5954,14 @@
       "location": "Immo Vermast",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://immovermast.be/kopen/3935/te-koop-villa-woning-hoeve-prachtige-klassieke-villa-in-rustige-wijk"
+      "url": "https://immovermast.be/kopen/3953/te-koop-villa-woning-hoeve-prachtige-karaktervolle-woning-in-hoogvorst"
     },
     {
       "source": "Agence locale",
       "location": "Immo Vermast",
       "status": "Candidat ignore",
-      "message": "prix 795000 hors filtre",
-      "url": "https://immovermast.be/kopen/3948/te-koop-villa-woning-hoeve-architecturale-villa-klaas-goris-op-unieke-locatie"
+      "message": "commune cible absente",
+      "url": "https://immovermast.be/kopen/3935/te-koop-villa-woning-hoeve-prachtige-klassieke-villa-in-rustige-wijk"
     },
     {
       "source": "Agence locale",
@@ -5967,15 +5981,8 @@
       "source": "Agence locale",
       "location": "Immo Vermast",
       "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immovermast.be/fr/acheter/3953/a-vendre-villa-maison-ferme-magnifique-maison-de-caractere-hoogvorst"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Immo Vermast",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://immovermast.be/fr/acheter/3935/a-vendre-villa-maison-ferme-magnifique-villa-classique-dans-un-quartier-calme"
+      "message": "prix 795000 hors filtre",
+      "url": "https://immovermast.be/kopen/3948/te-koop-villa-woning-hoeve-architecturale-villa-klaas-goris-op-unieke-locatie"
     },
     {
       "source": "Agence locale",
@@ -5996,7 +6003,7 @@
       "location": "Immo Vermast",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://immovermast.be/fr/acheter/3742/a-vendre-villa-maison-ferme-magnifique-villa-renovee-dans-le-quartier-zonnebos"
+      "url": "https://immovermast.be/fr/acheter/3953/a-vendre-villa-maison-ferme-magnifique-maison-de-caractere-hoogvorst"
     },
     {
       "source": "Agence locale",
@@ -6009,8 +6016,43 @@
       "source": "Agence locale",
       "location": "Immo Vermast",
       "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immovermast.be/fr/acheter/3935/a-vendre-villa-maison-ferme-magnifique-villa-classique-dans-un-quartier-calme"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immobilière de Maurissens",
+      "status": "Candidat ignore",
+      "message": "prix 430000 hors filtre",
+      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/bel-appartement-3-chambres/1006971/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Vermast",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://immovermast.be/fr/acheter/3742/a-vendre-villa-maison-ferme-magnifique-villa-renovee-dans-le-quartier-zonnebos"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immobilière de Maurissens",
+      "status": "Candidat ignore",
+      "message": "prix 650000 hors filtre",
+      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/appartement/1006970/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immo Vermast",
+      "status": "Candidat ignore",
       "message": "prix 795000 hors filtre",
       "url": "https://immovermast.be/fr/acheter/3948/a-vendre-villa-maison-ferme-villa-architecturale-klaas-goris-dans-un-cadre-exceptionnel"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Immobilière de Maurissens",
+      "status": "Candidat ignore",
+      "message": "prix 240000 hors filtre",
+      "url": "https://www.demaurissens.be/fr/a-vendre/bruxelles/appartement/1006969/"
     },
     {
       "source": "Agence locale",
@@ -6023,8 +6065,8 @@
       "source": "Agence locale",
       "location": "Immobilière de Maurissens",
       "status": "Candidat ignore",
-      "message": "prix 430000 hors filtre",
-      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/bel-appartement-3-chambres/1006971/"
+      "message": "prix 560000 hors filtre",
+      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/tres-beau-duplex-avec-terrasse/1006904/"
     },
     {
       "source": "Agence locale",
@@ -6044,8 +6086,8 @@
       "source": "Agence locale",
       "location": "Immobilière de Maurissens",
       "status": "Candidat ignore",
-      "message": "prix 650000 hors filtre",
-      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/appartement/1006970/"
+      "message": "prix 260000 hors filtre",
+      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/bel-appartement-2ch-destine-aux-seniors/1006961/"
     },
     {
       "source": "Agence locale",
@@ -6070,10 +6112,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Immobilière de Maurissens",
-      "status": "Candidat ignore",
-      "message": "prix 240000 hors filtre",
-      "url": "https://www.demaurissens.be/fr/a-vendre/bruxelles/appartement/1006969/"
+      "location": "INESU IMMO",
+      "status": "Site lu",
+      "message": "23 lien(s) interne(s)",
+      "url": "https://www.inesu.be/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/"
     },
     {
       "source": "Agence locale",
@@ -6091,6 +6140,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "ImmoBy",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -6098,10 +6154,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Immobilière de Maurissens",
-      "status": "Candidat ignore",
-      "message": "prix 560000 hors filtre",
-      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/tres-beau-duplex-avec-terrasse/1006904/"
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6112,10 +6168,24 @@
     },
     {
       "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
       "location": "ImmoBy",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.immoby.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6126,17 +6196,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Immobilière de Maurissens",
-      "status": "Candidat ignore",
-      "message": "prix 260000 hors filtre",
-      "url": "https://www.demaurissens.be/fr/a-vendre/ixelles/bel-appartement-2ch-destine-aux-seniors/1006961/"
-    },
-    {
-      "source": "Agence locale",
       "location": "ImmoBy",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.immoby.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6155,16 +6225,16 @@
     {
       "source": "Agence locale",
       "location": "INESU IMMO",
-      "status": "Site lu",
-      "message": "23 lien(s) interne(s)",
-      "url": "https://www.inesu.be/"
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
       "location": "INESU IMMO",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/"
+      "url": "https://www.inesu.be/vente"
     },
     {
       "source": "Agence locale",
@@ -6178,7 +6248,7 @@
       "location": "INESU IMMO",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/a-vendre"
+      "url": "https://www.inesu.be/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6192,7 +6262,14 @@
       "location": "INESU IMMO",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/fr/a-vendre"
+      "url": "https://www.inesu.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "INESU IMMO",
+      "status": "Page candidats",
+      "message": "0 lien(s) annonce potentiel(s)",
+      "url": "https://www.inesu.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6206,7 +6283,7 @@
       "location": "INESU IMMO",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/fr/acheter"
+      "url": "https://www.inesu.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6221,97 +6298,6 @@
       "status": "Page candidats",
       "message": "9 lien(s) annonce potentiel(s)",
       "url": "https://www.jsproperties.be/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "J&S Properties",
-      "status": "Candidat ignore",
-      "message": "prix 170000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1000-brussels/7966910"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "J&S Properties",
-      "status": "Candidat ignore",
-      "message": "prix 170000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1030-schaerbeek/7966909"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/vente"
-    },
-    {
-      "source": "Agence locale",
-      "location": "J&S Properties",
-      "status": "Candidat ignore",
-      "message": "prix 300000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1853-grimbergen-strombeek-bever/7938617"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "J&S Properties",
-      "status": "Candidat ignore",
-      "message": "prix 300000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1030-schaerbeek/7924877"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "J&S Properties",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://www.jsproperties.be/fr/chercher-bien/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "INESU IMMO",
-      "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
-      "url": "https://www.inesu.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6331,8 +6317,8 @@
       "source": "Agence locale",
       "location": "J&S Properties",
       "status": "Candidat ignore",
-      "message": "prix 320000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/maison/1030-schaerbeek/7972253"
+      "message": "prix 170000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1000-brussels/7966910"
     },
     {
       "source": "Agence locale",
@@ -6345,8 +6331,8 @@
       "source": "Agence locale",
       "location": "J&S Properties",
       "status": "Candidat ignore",
-      "message": "prix 430000 hors filtre",
-      "url": "https://www.jsproperties.be/fr/bien/a-vendre/maison/1030-schaerbeek/7942252"
+      "message": "prix 170000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1030-schaerbeek/7966909"
     },
     {
       "source": "Agence locale",
@@ -6359,8 +6345,85 @@
       "source": "Agence locale",
       "location": "J&S Properties",
       "status": "Candidat ignore",
+      "message": "prix 300000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1853-grimbergen-strombeek-bever/7938617"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 285000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7919599"
+    },
+    {
+      "source": "Agence locale",
+      "location": "J&S Properties",
+      "status": "Candidat ignore",
+      "message": "prix 300000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/appartement/1030-schaerbeek/7924877"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 290000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7909261"
+    },
+    {
+      "source": "Agence locale",
+      "location": "J&S Properties",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.jsproperties.be/fr/chercher-bien/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 170000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907662"
+    },
+    {
+      "source": "Agence locale",
+      "location": "J&S Properties",
+      "status": "Candidat ignore",
+      "message": "prix 320000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/maison/1030-schaerbeek/7972253"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 185000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907626"
+    },
+    {
+      "source": "Agence locale",
+      "location": "J&S Properties",
+      "status": "Candidat ignore",
+      "message": "prix 430000 hors filtre",
+      "url": "https://www.jsproperties.be/fr/bien/a-vendre/maison/1030-schaerbeek/7942252"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 285000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907599"
+    },
+    {
+      "source": "Agence locale",
+      "location": "J&S Properties",
+      "status": "Candidat ignore",
       "message": "prix absent hors filtre",
       "url": "https://www.jsproperties.be/fr/bien/option-v/maison/1030-schaerbeek/7923228"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Jet'immo",
+      "status": "Candidat ignore",
+      "message": "prix 285000 hors filtre",
+      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907562"
     },
     {
       "source": "Agence locale",
@@ -6378,90 +6441,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 285000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7919599"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix 439000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/neder-over-heembeek/bien/12775/charmante-maison-3-chambres-avec-jardin--terrain-a.html"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 290000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7909261"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/neder-over-heembeek/bien/12356/superbe-appartement-3-chambres-140m--avec-terrasse.html"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 170000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907662"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix 195000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/schaarbeek/bien/12839/bel-appartement-67m--1ch-bureau--a-renover.html"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 185000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907626"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix 299000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/sint-jans-molenbeek/bien/12838/tres-bel-appartement-115-m--avec-terrasse---3-cham.html"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 285000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907599"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix 199000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/laeken/bien/12829/beau-rez-de-chaussee-1-chambre-avec-cour-et-faible.html"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Jet'immo",
-      "status": "Candidat ignore",
-      "message": "prix 285000 hors filtre",
-      "url": "https://www.jetimmo.be/fr/bien/a-vendre/appartement/1082-berchem-sainte-agathe/7907562"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Just Immo",
-      "status": "Candidat ignore",
-      "message": "prix 469000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/laeken/bien/12825/magnifique-duplex-penthouse-de--150-m----4-chambre.html"
-    },
-    {
-      "source": "Agence locale",
       "location": "La Maison",
       "status": "Site lu",
       "message": "26 lien(s) interne(s)",
@@ -6476,6 +6455,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 439000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/neder-over-heembeek/bien/12775/charmante-maison-3-chambres-avec-jardin--terrain-a.html"
+    },
+    {
+      "source": "Agence locale",
       "location": "La Maison",
       "status": "Page candidats",
       "message": "1 lien(s) annonce potentiel(s)",
@@ -6485,8 +6471,8 @@
       "source": "Agence locale",
       "location": "Just Immo",
       "status": "Candidat ignore",
-      "message": "prix 249000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/forest/bien/12819/bel-appartement-2-ch--avec-jardin-commun.html"
+      "message": "prix absent hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/neder-over-heembeek/bien/12356/superbe-appartement-3-chambres-140m--avec-terrasse.html"
     },
     {
       "source": "Agence locale",
@@ -6513,8 +6499,8 @@
       "source": "Agence locale",
       "location": "Just Immo",
       "status": "Candidat ignore",
-      "message": "prix 269000 hors filtre",
-      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/koekelberg/bien/12818/bel-appartement---92m---2-belles-chambres-avec-ter.html"
+      "message": "prix 195000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/schaarbeek/bien/12839/bel-appartement-67m--1ch-bureau--a-renover.html"
     },
     {
       "source": "Agence locale",
@@ -6529,6 +6515,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.lamaison.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 299000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/sint-jans-molenbeek/bien/12838/tres-bel-appartement-115-m--avec-terrasse---3-cham.html"
     },
     {
       "source": "Agence locale",
@@ -6553,6 +6546,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 199000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/laeken/bien/12829/beau-rez-de-chaussee-1-chambre-avec-cour-et-faible.html"
+    },
+    {
+      "source": "Agence locale",
       "location": "La Maison",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -6564,6 +6564,55 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.lamaison.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 469000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/laeken/bien/12825/magnifique-duplex-penthouse-de--150-m----4-chambre.html"
+    },
+    {
+      "source": "Agence locale",
+      "location": "La Maison",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.lamaison.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "La Maison",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.lamaison.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 249000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/forest/bien/12819/bel-appartement-2-ch--avec-jardin-commun.html"
+    },
+    {
+      "source": "Agence locale",
+      "location": "La Maison",
+      "status": "Candidat ignore",
+      "message": "prix 995000 hors filtre",
+      "url": "https://www.lamaison.be/fr/bien/a-vendre/appartement/1050-ixelles/7979005"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Just Immo",
+      "status": "Candidat ignore",
+      "message": "prix 269000 hors filtre",
+      "url": "http://www.justimmo.be/fr/annonces-immobilieres/offre/koekelberg/bien/12818/bel-appartement---92m---2-belles-chambres-avec-ter.html"
+    },
+    {
+      "source": "Agence locale",
+      "location": "La Maison",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.lamaison.be/fr/2/chercher-bien/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6582,48 +6631,6 @@
     {
       "source": "Agence locale",
       "location": "La Maison",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.lamaison.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "La Maison",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.lamaison.be/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Le Logis-Floréal",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "La Maison",
-      "status": "Candidat ignore",
-      "message": "prix 995000 hors filtre",
-      "url": "https://www.lamaison.be/fr/bien/a-vendre/appartement/1050-ixelles/7979005"
-    },
-    {
-      "source": "Agence locale",
-      "location": "La Maison",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://www.lamaison.be/fr/2/chercher-bien/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Le Logis-Floréal",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "La Maison",
       "status": "Candidat ignore",
       "message": "prix 850000 hors filtre",
       "url": "https://www.lamaison.be/fr/bien/a-vendre/maison/1050-ixelles/7929937"
@@ -6633,7 +6640,7 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/fr/acheter"
+      "url": "https://www.lelogisfloreal.be/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6654,14 +6661,14 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/fr/biens/a-vendre"
+      "url": "https://www.lelogisfloreal.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/biens-a-vendre"
+      "url": "https://www.lelogisfloreal.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -6675,7 +6682,7 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/nos-biens/a-vendre"
+      "url": "https://www.lelogisfloreal.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6703,7 +6710,7 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/vente"
+      "url": "https://www.lelogisfloreal.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6724,7 +6731,7 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/te-koop"
+      "url": "https://www.lelogisfloreal.be/nos-biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -6742,17 +6749,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Le Logis-Floréal",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.lelogisfloreal.be/vente"
+    },
+    {
+      "source": "Agence locale",
       "location": "Lojega",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://lojega.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Le Logis-Floréal",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6767,6 +6774,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://lojega.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Le Logis-Floréal",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.lelogisfloreal.be/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6787,7 +6801,7 @@
       "location": "Le Logis-Floréal",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.lelogisfloreal.be/aanbod/te-koop"
+      "url": "https://www.lelogisfloreal.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6795,6 +6809,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://lojega.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Le Logis-Floréal",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.lelogisfloreal.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -6896,17 +6917,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Modifa",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.modifa.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
       "location": "Maxime Real Estate",
       "status": "Candidat ignore",
       "message": "prix 199000 hors filtre",
       "url": "https://www.maxime-realestate.be/fr/appartement-a-vendre-a-machelen/7962373"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Modifa",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.modifa.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -6924,13 +6945,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Modifa",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.modifa.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
       "location": "Maxime Real Estate",
       "status": "Candidat ignore",
       "message": "prix 305000 hors filtre",
@@ -6941,7 +6955,21 @@
       "location": "Modifa",
       "status": "Page ignoree",
       "message": "HTTP 404",
+      "url": "https://www.modifa.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Modifa",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
       "url": "https://www.modifa.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Maxime Real Estate",
+      "status": "Candidat ignore",
+      "message": "prix 295000 hors filtre",
+      "url": "https://www.maxime-realestate.be/fr/appartement-a-vendre-a-woluwe-saint-lambert/7965837"
     },
     {
       "source": "Agence locale",
@@ -6968,8 +6996,8 @@
       "source": "Agence locale",
       "location": "Maxime Real Estate",
       "status": "Candidat ignore",
-      "message": "prix 295000 hors filtre",
-      "url": "https://www.maxime-realestate.be/fr/appartement-a-vendre-a-woluwe-saint-lambert/7965837"
+      "message": "prix 220000 hors filtre",
+      "url": "https://www.maxime-realestate.be/fr/appartement-a-vendre-a-evere/7964891"
     },
     {
       "source": "Agence locale",
@@ -6977,13 +7005,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.modifa.be/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Maxime Real Estate",
-      "status": "Candidat ignore",
-      "message": "prix 220000 hors filtre",
-      "url": "https://www.maxime-realestate.be/fr/appartement-a-vendre-a-evere/7964891"
     },
     {
       "source": "Agence locale",
@@ -6996,8 +7017,8 @@
       "source": "Agence locale",
       "location": "Modifa",
       "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "https://www.modifa.be/fr/2/chercher-bien/a-vendre"
+      "message": "prix 195000 hors filtre",
+      "url": "https://www.modifa.be/fr/bien/a-vendre/appartement/1020-bruxelles/7939688"
     },
     {
       "source": "Agence locale",
@@ -7016,9 +7037,16 @@
     {
       "source": "Agence locale",
       "location": "Modifa",
-      "status": "Erreur detail",
-      "message": "HTTP 404",
-      "url": "https://www.modifa.be/fr/bien/a-vendre/maison/1180-uccle/7985384"
+      "status": "Candidat ignore",
+      "message": "page de liste probable, plusieurs prix detectes",
+      "url": "https://www.modifa.be/fr/2/chercher-bien/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Multimmo",
+      "status": "Page candidats",
+      "message": "18 lien(s) annonce potentiel(s)",
+      "url": "https://www.multimmo.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7030,9 +7058,9 @@
     {
       "source": "Agence locale",
       "location": "Multimmo",
-      "status": "Page candidats",
-      "message": "18 lien(s) annonce potentiel(s)",
-      "url": "https://www.multimmo.be/nl/te-koop"
+      "status": "Candidat ignore",
+      "message": "page de liste probable, plusieurs prix detectes",
+      "url": "https://www.multimmo.be/nl/te-koop/15567/beletage/sintagathaberchem/potaardestraat119"
     },
     {
       "source": "Agence locale",
@@ -7052,8 +7080,8 @@
       "source": "Agence locale",
       "location": "Multimmo",
       "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "https://www.multimmo.be/nl/te-koop/15567/beletage/sintagathaberchem/potaardestraat119"
+      "message": "commune cible absente",
+      "url": "https://www.multimmo.be/nl/te-koop/15522/appartement/pajottegem/stuivenbergstraat7"
     },
     {
       "source": "Agence locale",
@@ -7064,24 +7092,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Multimmo",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.multimmo.be/nl/te-koop/15522/appartement/pajottegem/stuivenbergstraat7"
-    },
-    {
-      "source": "Agence locale",
       "location": "Next Homes",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.nexthomes.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Next Homes",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -7095,7 +7109,7 @@
       "location": "Next Homes",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/fr/biens/a-vendre"
+      "url": "https://www.nexthomes.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -7103,6 +7117,20 @@
       "status": "Candidat ignore",
       "message": "page de liste probable, plusieurs prix detectes",
       "url": "https://www.multimmo.be/nl/te-koop/15403/bedrijfsgebouw/itterbeek/kerkstraat35"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Next Homes",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.nexthomes.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Multimmo",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.multimmo.be/nl/te-koop/15152/hoeve/pajottegem/berghomstraat19"
     },
     {
       "source": "Agence locale",
@@ -7127,13 +7155,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Next Homes",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/vente"
-    },
-    {
-      "source": "Agence locale",
       "location": "Multimmo",
       "status": "Candidat ignore",
       "message": "page de liste probable, plusieurs prix detectes",
@@ -7144,7 +7165,7 @@
       "location": "Next Homes",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/te-koop"
+      "url": "https://www.nexthomes.be/vente"
     },
     {
       "source": "Agence locale",
@@ -7158,14 +7179,7 @@
       "location": "Next Homes",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Multimmo",
-      "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "https://www.multimmo.be/nl/te-koop/15109/woning/ruisbroek/fabriekstraat132"
+      "url": "https://www.nexthomes.be/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7192,15 +7206,8 @@
       "source": "Agence locale",
       "location": "Property One",
       "status": "Page candidats",
-      "message": "0 lien(s) annonce potentiel(s)",
+      "message": "1 lien(s) annonce potentiel(s)",
       "url": "https://propertyone.be/fr/properties/altitude-100-appartement-1ch-renove-avec-terrasse-15947/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Next Homes",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/aanbod/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7225,6 +7232,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Next Homes",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.nexthomes.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Property One",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -7236,13 +7250,6 @@
       "status": "Page candidats",
       "message": "3 lien(s) annonce potentiel(s)",
       "url": "https://propertyone.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Next Homes",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.nexthomes.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7267,6 +7274,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Next Homes",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.nexthomes.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Property One",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -7281,6 +7295,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Next Homes",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.nexthomes.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Property One",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -7292,20 +7313,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://propertyone.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Site lu",
-      "message": "92 lien(s) interne(s)",
-      "url": "https://remax.eu/"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Page candidats",
-      "message": "4 lien(s) annonce potentiel(s)",
-      "url": "https://remax.eu/"
     },
     {
       "source": "Agence locale",
@@ -7330,17 +7337,66 @@
     },
     {
       "source": "Agence locale",
+      "location": "Property One",
+      "status": "Candidat ignore",
+      "message": "page de liste probable, plusieurs prix detectes",
+      "url": "https://propertyone.be/fr/properties/appartement-avec-terrasse-bien-orientee-et-vue-degagee-15933/"
+    },
+    {
+      "source": "Agence locale",
       "location": "Residency",
       "status": "Site lu",
-      "message": "30 lien(s) interne(s)",
+      "message": "29 lien(s) interne(s)",
       "url": "https://www.residency.be/en"
     },
     {
       "source": "Agence locale",
       "location": "Residency",
       "status": "Page candidats",
-      "message": "8 lien(s) annonce potentiel(s)",
+      "message": "7 lien(s) annonce potentiel(s)",
       "url": "https://www.residency.be/en"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Site lu",
+      "message": "92 lien(s) interne(s)",
+      "url": "https://remax.eu/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page candidats",
+      "message": "4 lien(s) annonce potentiel(s)",
+      "url": "https://remax.eu/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7348,6 +7404,69 @@
       "status": "Page candidats",
       "message": "4 lien(s) annonce potentiel(s)",
       "url": "https://remax.eu/buy/"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/biens-a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://remax.eu/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/nl/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Residency",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.residency.be/panden/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://remax.eu/fr/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7361,7 +7480,7 @@
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/a-vendre"
+      "url": "https://remax.eu/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -7375,7 +7494,7 @@
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/fr/a-vendre"
+      "url": "https://remax.eu/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7386,17 +7505,10 @@
     },
     {
       "source": "Agence locale",
-      "location": "Residency",
-      "status": "Candidat ignore",
-      "message": "prix 299000 hors filtre",
-      "url": "https://www.residency.be/en/property/for-sale/flat/1020-laeken/7860733"
-    },
-    {
-      "source": "Agence locale",
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/fr/acheter"
+      "url": "https://remax.eu/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7410,7 +7522,14 @@
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/fr/biens/a-vendre"
+      "url": "https://remax.eu/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://remax.eu/vente"
     },
     {
       "source": "Agence locale",
@@ -7418,13 +7537,6 @@
       "status": "Candidat ignore",
       "message": "prix 579000 hors filtre",
       "url": "https://www.residency.be/en/property/for-sale/house/1020-bruxelles/7982090"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://remax.eu/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7438,7 +7550,7 @@
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/nos-biens/a-vendre"
+      "url": "https://remax.eu/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7452,7 +7564,7 @@
       "location": "RE/MAX Premium",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://remax.eu/vente"
+      "url": "https://remax.eu/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7477,17 +7589,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://remax.eu/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Square Properties",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.square-properties.be/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://remax.eu/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7502,6 +7614,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.square-properties.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://remax.eu/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -7533,17 +7652,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://remax.eu/nl/te-koop"
-    },
-    {
-      "source": "Agence locale",
       "location": "Square Properties",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.square-properties.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "RE/MAX Premium",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://remax.eu/newsroom-post/buying-property-in-romania/"
     },
     {
       "source": "Agence locale",
@@ -7569,9 +7688,9 @@
     {
       "source": "Agence locale",
       "location": "RE/MAX Premium",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://remax.eu/aanbod/te-koop"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://remax.eu/newsroom-post/buying-property-in-croatia/"
     },
     {
       "source": "Agence locale",
@@ -7579,20 +7698,6 @@
       "status": "Candidat ignore",
       "message": "commune cible absente",
       "url": "https://www.square-properties.be/fr/2/chercher-bien/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://remax.eu/panden/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Square Properties",
-      "status": "Candidat ignore",
-      "message": "prix 825000 hors filtre",
-      "url": "https://www.square-properties.be/fr/bien/a-vendre/maison/1070-anderlecht/7841461"
     },
     {
       "source": "Agence locale",
@@ -7628,6 +7733,13 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "http://www.access-immo.be/fr/acheter"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Square Properties",
+      "status": "Candidat ignore",
+      "message": "prix 825000 hors filtre",
+      "url": "https://www.square-properties.be/fr/bien/a-vendre/maison/1070-anderlecht/7841461"
     },
     {
       "source": "Agence locale",
@@ -7673,13 +7785,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://remax.eu/newsroom-post/buying-property-in-romania/"
-    },
-    {
-      "source": "Agence locale",
       "location": "Success-Immo Invest",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -7705,13 +7810,6 @@
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://www.sweett.com/en/brussels"
-    },
-    {
-      "source": "Agence locale",
-      "location": "RE/MAX Premium",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://remax.eu/newsroom-post/buying-property-in-croatia/"
     },
     {
       "source": "Agence locale",
@@ -7743,13 +7841,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Sweet Inn",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.sweett.com/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
       "location": "Trevi Nord",
       "status": "Site lu",
       "message": "44 lien(s) interne(s)",
@@ -7767,14 +7858,7 @@
       "location": "Sweet Inn",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.sweett.com/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Sweet Inn",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://www.sweett.com/nos-biens/a-vendre"
+      "url": "https://www.sweett.com/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7788,7 +7872,7 @@
       "location": "Sweet Inn",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://www.sweett.com/vente"
+      "url": "https://www.sweett.com/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -7802,7 +7886,28 @@
       "location": "Sweet Inn",
       "status": "Page ignoree",
       "message": "HTTP 404",
+      "url": "https://www.sweett.com/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Sweet Inn",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://www.sweett.com/vente"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Sweet Inn",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
       "url": "https://www.sweett.com/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Page candidats",
+      "message": "34 lien(s) annonce potentiel(s)",
+      "url": "https://www.trevi.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -7821,9 +7926,9 @@
     {
       "source": "Agence locale",
       "location": "Trevi Nord",
-      "status": "Page candidats",
-      "message": "34 lien(s) annonce potentiel(s)",
-      "url": "https://www.trevi.be/fr/acheter"
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.trevi.be/fr/acheter-bien-immobilier"
     },
     {
       "source": "Agence locale",
@@ -7876,17 +7981,17 @@
     },
     {
       "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.trevi.be/fr/louer-bien-immobilier"
+    },
+    {
+      "source": "Agence locale",
       "location": "Trior",
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.trior.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.trevi.be/fr/acheter-bien-immobilier"
     },
     {
       "source": "Agence locale",
@@ -7918,6 +8023,13 @@
     },
     {
       "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://www.trevi.be/fr/acheter-bien-immobilier/projets-immobiliers-neufs"
+    },
+    {
+      "source": "Agence locale",
       "location": "Trior",
       "status": "Page ignoree",
       "message": "HTTP 404",
@@ -7936,13 +8048,6 @@
       "status": "Page ignoree",
       "message": "HTTP 404",
       "url": "https://www.trior.be/aanbod/te-koop"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.trevi.be/fr/louer-bien-immobilier"
     },
     {
       "source": "Agence locale",
@@ -7970,7 +8075,7 @@
       "location": "Trevi Nord",
       "status": "Candidat ignore",
       "message": "commune cible absente",
-      "url": "https://www.trevi.be/fr/acheter-bien-immobilier/projets-immobiliers-neufs"
+      "url": "https://www.trevi.be/fr/acheter-bien-immobilier/biens-vendus"
     },
     {
       "source": "Agence locale",
@@ -7985,6 +8090,13 @@
       "status": "Candidat ignore",
       "message": "prix absent hors filtre",
       "url": "https://blog.trior.be/comment-bien-vendre-en-automne-hiver?hsLang=fr-be"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Candidat ignore",
+      "message": "prix 600000 hors filtre",
+      "url": "https://www.trevi.be/fr/bien/7911369/1/appartement/Bruxelles"
     },
     {
       "source": "Agence locale",
@@ -8016,13 +8128,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://www.trevi.be/fr/acheter-bien-immobilier/biens-vendus"
-    },
-    {
-      "source": "Agence locale",
       "location": "Urban Concept",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
@@ -8034,6 +8139,13 @@
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://www.urban-concept.be/fr/biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Candidat ignore",
+      "message": "prix 600000 hors filtre",
+      "url": "https://www.trevi.be/fr/bien/7911374/1/appartement/Ixelles"
     },
     {
       "source": "Agence locale",
@@ -8072,17 +8184,17 @@
     },
     {
       "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "prix 345000 hors filtre",
-      "url": "https://www.trevi.be/fr/bien/7741863/1/appartement/Woluwe-Saint-Lambert"
-    },
-    {
-      "source": "Agence locale",
       "location": "Urban Concept",
       "status": "Page candidats",
       "message": "0 lien(s) annonce potentiel(s)",
       "url": "https://www.urban-concept.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Trevi Nord",
+      "status": "Candidat ignore",
+      "message": "prix 345000 hors filtre",
+      "url": "https://www.trevi.be/fr/bien/7962775/1/appartement/MOLENBEEK-SAINT-JEAN"
     },
     {
       "source": "Agence locale",
@@ -8109,8 +8221,8 @@
       "source": "Agence locale",
       "location": "Trevi Nord",
       "status": "Candidat ignore",
-      "message": "prix 335000 hors filtre",
-      "url": "https://www.trevi.be/fr/bien/7937224/1/appartement/Bruxelles"
+      "message": "prix 170000 hors filtre",
+      "url": "https://www.trevi.be/fr/bien/7702434/1/appartement/Bruxelles"
     },
     {
       "source": "Agence locale",
@@ -8118,41 +8230,6 @@
       "status": "Page candidats",
       "message": "13 lien(s) annonce potentiel(s)",
       "url": "https://www.valimmas.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Valimmas & Co BV",
-      "status": "Candidat ignore",
-      "message": "prix 429000 hors filtre",
-      "url": "https://www.valimmas.be/fr/penthouse-a-vendre-a-asse/7946850"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "prix 514000 hors filtre",
-      "url": "https://www.trevi.be/fr/bien/7741856/1/appartement/Woluwe-Saint-Lambert"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Valimmas & Co BV",
-      "status": "Candidat ignore",
-      "message": "prix 519000 hors filtre",
-      "url": "https://www.valimmas.be/fr/villa-a-vendre-a-asse/7933317"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Valimmas & Co BV",
-      "status": "Candidat ignore",
-      "message": "prix 675000 hors filtre",
-      "url": "https://www.valimmas.be/fr/villa-a-vendre-a-asse/7916651"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Trevi Nord",
-      "status": "Candidat ignore",
-      "message": "prix 750000 hors filtre",
-      "url": "https://www.trevi.be/fr/bien/7870049/1/appartement/Uccle"
     },
     {
       "source": "Agence locale",
@@ -8172,8 +8249,8 @@
       "source": "Agence locale",
       "location": "Valimmas & Co BV",
       "status": "Candidat ignore",
-      "message": "prix 699000 hors filtre",
-      "url": "https://www.valimmas.be/fr/maison-a-vendre-a-asse/7860336"
+      "message": "prix 429000 hors filtre",
+      "url": "https://www.valimmas.be/fr/penthouse-a-vendre-a-asse/7946850"
     },
     {
       "source": "Agence locale",
@@ -8193,8 +8270,8 @@
       "source": "Agence locale",
       "location": "Valimmas & Co BV",
       "status": "Candidat ignore",
-      "message": "prix 172200 hors filtre",
-      "url": "https://www.valimmas.be/fr/terrain-agricole-a-vendre-a-asse/7968166"
+      "message": "prix 519000 hors filtre",
+      "url": "https://www.valimmas.be/fr/villa-a-vendre-a-asse/7933317"
     },
     {
       "source": "Agence locale",
@@ -8207,8 +8284,57 @@
       "source": "Agence locale",
       "location": "Valimmas & Co BV",
       "status": "Candidat ignore",
+      "message": "prix 675000 hors filtre",
+      "url": "https://www.valimmas.be/fr/villa-a-vendre-a-asse/7916651"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Vaneau Lecobel",
+      "status": "Candidat ignore",
+      "message": "prix 917500 hors filtre",
+      "url": "https://www.lecobel-vaneau.be/fr/bien-immobilier-ixelles-meleze-duplex-3-chambres-terrasse-31790"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Valimmas & Co BV",
+      "status": "Candidat ignore",
+      "message": "prix 699000 hors filtre",
+      "url": "https://www.valimmas.be/fr/maison-a-vendre-a-asse/7860336"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Vaneau Lecobel",
+      "status": "Candidat ignore",
+      "message": "prix 950000 hors filtre",
+      "url": "https://www.lecobel-vaneau.be/en/real-estate-uccle-exceptional-modernist-property-uccle-14063"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Valimmas & Co BV",
+      "status": "Candidat ignore",
+      "message": "prix 172200 hors filtre",
+      "url": "https://www.valimmas.be/fr/terrain-agricole-a-vendre-a-asse/7968166"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Vaneau Lecobel",
+      "status": "Candidat ignore",
+      "message": "prix 115000 hors filtre",
+      "url": "https://www.lecobel-vaneau.be/en/real-estate-ixelles-investment-property-comprising-4-units-31531"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Valimmas & Co BV",
+      "status": "Candidat ignore",
       "message": "prix 299000 hors filtre",
       "url": "https://www.valimmas.be/fr/terrain-a-batir-a-vendre-a-londerzeel/7940954"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Vaneau Lecobel",
+      "status": "Candidat ignore",
+      "message": "prix 440000 hors filtre",
+      "url": "https://www.lecobel-vaneau.be/en/real-estate-ixelles-under-offer-magnificent-investment-property-4-units-30968"
     },
     {
       "source": "Agence locale",
@@ -8216,13 +8342,6 @@
       "status": "Candidat ignore",
       "message": "prix 399000 hors filtre",
       "url": "https://www.valimmas.be/fr/immeuble-a-usage-multiple-a-vendre-a-asse/7979102"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Vaneau Lecobel",
-      "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "https://www.lecobel-vaneau.be/fr/bien-immobilier-ixelles-meleze-duplex-3-chambres-terrasse-31790"
     },
     {
       "source": "Agence locale",
@@ -8235,8 +8354,8 @@
       "source": "Agence locale",
       "location": "Vaneau Lecobel",
       "status": "Candidat ignore",
-      "message": "prix 950000 hors filtre",
-      "url": "https://www.lecobel-vaneau.be/en/real-estate-uccle-exceptional-modernist-property-uccle-14063"
+      "message": "prix 975000 hors filtre",
+      "url": "https://www.lecobel-vaneau.be/en/real-estate-bruxelles-marie-louise-sq-magnificent-8-bed-manor-house-garden-31421"
     },
     {
       "source": "Agence locale",
@@ -8254,69 +8373,6 @@
     },
     {
       "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 575000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7544360/vente/appartement/anderlecht"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Vaneau Lecobel",
-      "status": "Candidat ignore",
-      "message": "prix 115000 hors filtre",
-      "url": "https://www.lecobel-vaneau.be/en/real-estate-ixelles-investment-property-comprising-4-units-31531"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 190000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7183790/vente/appartement/saint-gilles"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 435000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7863153/vente/appartement/anderlecht"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Vaneau Lecobel",
-      "status": "Candidat ignore",
-      "message": "prix 440000 hors filtre",
-      "url": "https://www.lecobel-vaneau.be/en/real-estate-ixelles-under-offer-magnificent-investment-property-4-units-30968"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 395000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7935377/vente/bureau/bruxelles"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Vaneau Lecobel",
-      "status": "Candidat ignore",
-      "message": "prix 975000 hors filtre",
-      "url": "https://www.lecobel-vaneau.be/en/real-estate-bruxelles-marie-louise-sq-magnificent-8-bed-manor-house-garden-31421"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 230000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7648203/vente/appartement/forest"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix 470000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7878300/vente/appartement/anderlecht"
-    },
-    {
-      "source": "Agence locale",
       "location": "Vaneau Lecobel",
       "status": "Candidat ignore",
       "message": "prix 580000 hors filtre",
@@ -8326,15 +8382,8 @@
       "source": "Agence locale",
       "location": "Viabilis Immo",
       "status": "Candidat ignore",
-      "message": "prix 375000 hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7743459/vente/appartement/saint-gilles"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Viabilis Immo",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://www.viabilis.be/fr/detail/7772126/vente/garage-parking/saint-gilles"
+      "message": "prix 250000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7960823/vente/appartement/forest"
     },
     {
       "source": "Agence locale",
@@ -8359,10 +8408,101 @@
     },
     {
       "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 190000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7183790/vente/appartement/saint-gilles"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 180000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7960830/vente/appartement/forest"
+    },
+    {
+      "source": "Agence locale",
       "location": "Victoire",
       "status": "Page candidats",
       "message": "29 lien(s) annonce potentiel(s)",
       "url": "https://victoire.be/fr/a-vendre"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://victoire.be/fr/blog/detail/marcheimmobilierpremiumBruxelles2025"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 308000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7864000/vente/appartement/saint-gilles"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "commune cible absente",
+      "url": "https://victoire.be/fr/blog/detail/LouerunbienBruxellesproprietairesdoiventsavoir"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7772126/vente/garage-parking/saint-gilles"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "prix 690000 hors filtre",
+      "url": "https://victoire.be/fr/a-vendre/detail/87739185/vente-appartement-brussel-tenbosch-wijk-prachtig-penthouse-met-4-slaapkamers-2-dienstenkamers-2-kelders-en-garagebox"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 375000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7743459/vente/appartement/saint-gilles"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 235000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7793929/vente/appartement/bruxelles"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "prix absent hors filtre",
+      "url": "https://victoire.be/fr/a-vendre/detail/87725009/vente-appartement-zaventem-golf-gelijkvloers-3-slaapkamers"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Viabilis Immo",
+      "status": "Candidat ignore",
+      "message": "prix 435000 hors filtre",
+      "url": "https://www.viabilis.be/fr/detail/7863153/vente/appartement/anderlecht"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "page de liste probable, plusieurs prix detectes",
+      "url": "https://victoire.be/fr/a-vendre/detail/87688815/vente-appartement-lot-4-prachtige-nieuwe-penthouse-met-terras"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Victoire",
+      "status": "Candidat ignore",
+      "message": "prix 395000 hors filtre",
+      "url": "https://victoire.be/fr/a-vendre/detail/87676404/vente-appartement-aangename-duplex-in-het-hart-van-brussel"
     },
     {
       "source": "Agence locale",
@@ -8382,15 +8522,8 @@
       "source": "Agence locale",
       "location": "Victoire",
       "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://victoire.be/fr/blog/detail/marcheimmobilierpremiumBruxelles2025"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
-      "message": "commune cible absente",
-      "url": "https://victoire.be/fr/blog/detail/LouerunbienBruxellesproprietairesdoiventsavoir"
+      "message": "prix 260000 hors filtre",
+      "url": "https://victoire.be/fr/a-vendre/detail/87674100/vente-appartement-modern-appartement-met-1-slaapkamer-in-woluwe-saint-lambert"
     },
     {
       "source": "Agence locale",
@@ -8403,78 +8536,8 @@
       "source": "Agence locale",
       "location": "Victoire",
       "status": "Candidat ignore",
-      "message": "prix 250000 hors filtre",
-      "url": "https://victoire.be/fr/a-vendre/detail/87680573/vente-terrain-rhode-saint-genese-terrein"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/fr/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
-      "message": "prix 690000 hors filtre",
-      "url": "https://victoire.be/fr/a-vendre/detail/87739185/vente-appartement-brussel-tenbosch-wijk-prachtig-penthouse-met-4-slaapkamers-2-dienstenkamers-2-kelders-en-garagebox"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/fr/acheter"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
-      "message": "prix absent hors filtre",
-      "url": "https://victoire.be/fr/a-vendre/detail/87725009/vente-appartement-zaventem-golf-gelijkvloers-3-slaapkamers"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/fr/biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
-      "message": "page de liste probable, plusieurs prix detectes",
-      "url": "https://victoire.be/fr/a-vendre/detail/87688815/vente-appartement-lot-4-prachtige-nieuwe-penthouse-met-terras"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/biens-a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
       "message": "prix 395000 hors filtre",
-      "url": "https://victoire.be/fr/a-vendre/detail/87676404/vente-appartement-aangename-duplex-in-het-hart-van-brussel"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/nos-biens/a-vendre"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Victoire",
-      "status": "Candidat ignore",
-      "message": "prix 260000 hors filtre",
-      "url": "https://victoire.be/fr/a-vendre/detail/87674100/vente-appartement-modern-appartement-met-1-slaapkamer-in-woluwe-saint-lambert"
+      "url": "https://victoire.be/fr/a-vendre/detail/87674275/vente-appartement-woluwe-saint-lambert-nabij-de-europese-school-uitstekend-appartement-2-slaapkamers-2-autostaanplaatsen"
     },
     {
       "source": "Agence locale",
@@ -8495,14 +8558,7 @@
       "location": "Wilink",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://wilink.be/vente"
-    },
-    {
-      "source": "Agence locale",
-      "location": "Wilink",
-      "status": "Page ignoree",
-      "message": "HTTP 404",
-      "url": "https://wilink.be/te-koop"
+      "url": "https://wilink.be/fr/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -8516,7 +8572,7 @@
       "location": "Wilink",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://wilink.be/nl/te-koop"
+      "url": "https://wilink.be/fr/acheter"
     },
     {
       "source": "Agence locale",
@@ -8530,7 +8586,7 @@
       "location": "Wilink",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://wilink.be/aanbod/te-koop"
+      "url": "https://wilink.be/fr/biens/a-vendre"
     },
     {
       "source": "Agence locale",
@@ -8544,7 +8600,7 @@
       "location": "Wilink",
       "status": "Page ignoree",
       "message": "HTTP 404",
-      "url": "https://wilink.be/panden/te-koop"
+      "url": "https://wilink.be/biens-a-vendre"
     },
     {
       "source": "Agence locale",
@@ -8555,10 +8611,24 @@
     },
     {
       "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/nos-biens/a-vendre"
+    },
+    {
+      "source": "Agence locale",
       "location": "Woonkantoor",
       "status": "Candidat ignore",
       "message": "prix 230000 hors filtre",
       "url": "https://www.woonkantoor.be/fr-be/detail/vente-terrain-beersel/7601293?dosearch=True&flowstatus=ForSale,ForSaleReserved,ForSaleWithBid,ToCompleteForSale,SoldUnderReserve&pageindex=1&pagesize=48&rentedperiod=356&searchpage=ForSale&soldperiod=356&sortdirection=DESC&sortfield=publication_created&transactiontype=Sale"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/vente"
     },
     {
       "source": "Agence locale",
@@ -8569,10 +8639,24 @@
     },
     {
       "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Woonkantoor",
       "status": "Candidat ignore",
       "message": "prix 239000 hors filtre",
       "url": "https://www.woonkantoor.be/fr-be/detail/vente-appartement-halle/7724839?dosearch=True&flowstatus=ForSale,ForSaleReserved,ForSaleWithBid,ToCompleteForSale,SoldUnderReserve&pageindex=1&pagesize=48&rentedperiod=356&searchpage=ForSale&soldperiod=356&sortdirection=DESC&sortfield=publication_created&transactiontype=Sale"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/nl/te-koop"
     },
     {
       "source": "Agence locale",
@@ -8583,10 +8667,24 @@
     },
     {
       "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/aanbod/te-koop"
+    },
+    {
+      "source": "Agence locale",
       "location": "Woonkantoor",
       "status": "Candidat ignore",
       "message": "prix 355000 hors filtre",
       "url": "https://www.woonkantoor.be/fr-be/detail/vente-appartement-halle/7684942?dosearch=True&flowstatus=ForSale,ForSaleReserved,ForSaleWithBid,ToCompleteForSale,SoldUnderReserve&pageindex=1&pagesize=48&rentedperiod=356&searchpage=ForSale&soldperiod=356&sortdirection=DESC&sortfield=publication_created&transactiontype=Sale"
+    },
+    {
+      "source": "Agence locale",
+      "location": "Wilink",
+      "status": "Page ignoree",
+      "message": "HTTP 404",
+      "url": "https://wilink.be/panden/te-koop"
     },
     {
       "source": "Agence locale",
@@ -8604,7 +8702,7 @@
   },
   "newListings": {
     "criterion": "absent-rapport-quotidien-precedent-ou-publication-fiable-72h",
-    "baselineGeneratedAt": "2026-12-22T14:58:57.847Z",
+    "baselineGeneratedAt": "2026-12-23T14:33:09.676Z",
     "baselineCount": 24,
     "count": 0,
     "ids": [],
